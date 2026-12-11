@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Test 1-8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Prompt", sans-serif;
+      min-height: 100vh;
+
+      background:
+        radial-gradient(circle at 10% 10%, #dbeafe 0, transparent 35%),
+        radial-gradient(circle at 90% 20%, #fae8ff 0, transparent 30%),
+        radial-gradient(circle at 60% 90%, #dcfce7 0, transparent 30%),
+        #f8fafc;
+
+      color: #1e293b;
+      padding: 40px 18px 80px;
+    }
+
+    /* =========================
+       Background Decoration
+    ========================= */
+
+    .bubble {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(1px);
+      opacity: 0.5;
+      z-index: -1;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bubble1 {
+      width: 100px;
+      height: 100px;
+      background: #bfdbfe;
+      top: 8%;
+      left: 5%;
+    }
+
+    .bubble2 {
+      width: 80px;
+      height: 80px;
+      background: #fbcfe8;
+      top: 55%;
+      right: 4%;
+      animation-delay: 1s;
+    }
+
+    .bubble3 {
+      width: 120px;
+      height: 120px;
+      background: #bbf7d0;
+      bottom: 4%;
+      left: 12%;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    /* =========================
+       Main Container
+    ========================= */
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    /* =========================
+       Header
+    ========================= */
+
+    .hero {
+      text-align: center;
+      margin-bottom: 38px;
+      animation: fadeUp 0.7s ease;
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      background: white;
+      border: 1px solid #e2e8f0;
+
+      padding: 8px 16px;
+      border-radius: 999px;
+
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+
+      font-size: 14px;
+      color: #64748b;
+
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.25;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: #3b82f6;
+    }
+    .hero {
+      position: relative;
+      text-align: center;
+      margin-bottom: 38px;
+      animation: fadeUp 0.7s ease;
+      padding-top: 6px;
+    }
+
+    .hero-banner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 150px;
+      z-index: 1;
+    }
+
+    .hero-meme {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      border: 4px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14);
+    }
+
+    .hero-content {
+      padding-left: 180px;
+      min-height: 170px;
+    }
+
+
+    .hero p {
+      color: #64748b;
+      font-size: 16px;
+      max-width: 680px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       Notice
+    ========================= */
+
+    .notice {
+      background: rgba(255, 255, 255, 0.82);
+
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+
+      border-radius: 22px;
+      padding: 18px 20px;
+
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06);
+
+      margin-bottom: 32px;
+    }
+
+    .notice-icon {
+      min-width: 42px;
+      width: 42px;
+      height: 42px;
+
+      border-radius: 14px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: #fef3c7;
+      font-size: 21px;
+    }
+
+    .notice h3 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .notice p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #64748b;
+    }
+
+    /* =========================
+       Tests
+    ========================= */
+
+    .tests {
+      display: grid;
+      gap: 22px;
+    }
+
+    .test-card {
+      position: relative;
+
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(15px);
+
+      border: 1px solid rgba(255, 255, 255, 0.9);
+
+      border-radius: 28px;
+      padding: 25px;
+
+      box-shadow: 0 15px 45px rgba(15, 23, 42, 0.07);
+
+      overflow: hidden;
+
+      transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .test-card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .test-card:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .test-card:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    .test-card:nth-child(5) {
+      animation-delay: 0.4s;
+    }
+
+    .test-card:nth-child(6) {
+      animation-delay: 0.5s;
+    }
+
+    .test-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.11);
+    }
+
+    .test-card::after {
+      content: "";
+
+      position: absolute;
+      width: 160px;
+      height: 160px;
+
+      border-radius: 999px;
+
+      right: -70px;
+      top: -70px;
+
+      background: linear-gradient(
+        135deg,
+        rgba(96, 165, 250, 0.17),
+        rgba(168, 85, 247, 0.10)
+      );
+
+      pointer-events: none;
+    }
+
+    /* =========================
+       Test Header
+    ========================= */
+
+    .test-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+
+      margin-bottom: 20px;
+    }
+
+    .test-name {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .test-number {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 18px;
+
+      font-size: 23px;
+      font-weight: 700;
+
+      background: linear-gradient(
+        135deg,
+        #60a5fa,
+        #6366f1
+      );
+
+      color: white;
+
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.22);
+    }
+
+    .test-title h2 {
+      font-size: 21px;
+      margin-bottom: 3px;
+    }
+
+    .test-title p {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .status {
+      padding: 7px 13px;
+      border-radius: 999px;
+
+      font-size: 12px;
+      font-weight: 500;
+
+      white-space: nowrap;
+    }
+
+    .status.ready {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .status.progress {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    /* =========================
+       Link Buttons
+    ========================= */
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .action {
+      position: relative;
+
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      padding: 16px;
+
+      text-decoration: none;
+
+      border-radius: 20px;
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+
+      overflow: hidden;
+    }
+
+    .action:hover {
+      transform: translateY(-3px);
+    }
+
+    /* เนื้อหาการสอน */
+
+    .lesson {
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .lesson:hover {
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+      border-color: #93c5fd;
+    }
+
+    /* ข้อสอบ */
+
+    .exam {
+      background: #f5f3ff;
+      border: 1px solid #ede9fe;
+      color: #6d28d9;
+    }
+
+    .exam:hover {
+      box-shadow: 0 10px 25px rgba(139, 92, 246, 0.15);
+      border-color: #c4b5fd;
+    }
+
+    .action-icon {
+      width: 48px;
+      height: 48px;
+
+      min-width: 48px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background: white;
+
+      border-radius: 15px;
+
+      font-size: 23px;
+
+      box-shadow: 0 5px 15px rgba(15, 23, 42, 0.06);
+    }
+
+    .action-text {
+      flex: 1;
+    }
+
+    .action-text small {
+      display: block;
+      font-size: 11px;
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+
+    .action-text strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .arrow {
+      font-size: 20px;
+      transition: transform 0.25s ease;
+    }
+
+    .action:hover .arrow {
+      transform: translateX(5px);
+    }
+
+    /* =========================
+       Disabled / Coming soon
+    ========================= */
+
+    .disabled {
+      cursor: not-allowed;
+
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+
+      color: #94a3b8;
+
+      user-select: none;
+    }
+
+    .disabled:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .disabled .action-icon {
+      filter: grayscale(1);
+      opacity: 0.7;
+    }
+
+    .grand-line-card {
+      align-items: flex-start;
+    }
+
+    .grand-line-text {
+      flex: 1;
+    }
+
+    .grand-line-text strong {
+      display: block;
+      font-size: clamp(18px, 2.2vw, 22px);
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      color: #64748b;
+    }
+
+
+    .custom-message-card {
+      align-items: flex-start;
+    }
+
+    .custom-message-text {
+      flex: 1;
+    }
+
+    .custom-message-text strong {
+      display: block;
+      font-size: clamp(18px, 2.2vw, 22px);
+      line-height: 1.35;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      color: #64748b;
+    }
+
+    /* =========================
+       Footer
+    ========================= */
+
+    footer {
+      text-align: center;
+      margin-top: 35px;
+
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .heart {
+      display: inline-block;
+      animation: heart 1.6s infinite;
+    }
+
+    @keyframes heart {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================
+       Mobile
+    ========================= */
+
+    @media (max-width: 650px) {
+      body {
+        padding: 25px 13px 60px;
+      }
+
+      .hero {
+        margin-bottom: 25px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+      .hero-content {
+        padding-left: 0;
+        min-height: 0;
+      }
+
+      .hero-banner {
+        position: static;
+        width: min(220px, 80%);
+        margin: 0 auto 14px;
+      }
+
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .test-card {
+        padding: 19px;
+        border-radius: 23px;
+      }
+
+      .test-head {
+        align-items: flex-start;
+      }
+
+      .test-number {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 15px;
+        font-size: 20px;
+      }
+
+      .test-title h2 {
+        font-size: 18px;
+      }
+
+      .status {
+        font-size: 10px;
+        padding: 6px 9px;
+      }
+    }
+
+    /* Golden profile card */
+    .worship-profile {
+      width: 150px; height: 198px; object-fit: cover; display: block;
+      margin: 0 auto 18px; padding: 4px; border-radius: 24px;
+      background: linear-gradient(120deg, #fff4b0, #d4a017, #fff9d6, #b8860b, #fff0a6);
+      background-size: 300% 300%; animation: goldShine 3s linear infinite;
+      box-shadow: 0 0 12px rgba(218,165,32,.45), 0 0 28px rgba(255,215,0,.25);
+    }
+    @keyframes goldShine { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    .mini-badge {
+      color: #9a6700; border: 1px solid #d4a017;
+      background: linear-gradient(110deg, #fff9df, #fff, #fff0b3, #fff9df);
+      background-size: 250% 100%; animation: goldShine 3s linear infinite;
+      box-shadow: 0 0 12px rgba(212,160,23,.25); font-weight: 800;
+    }
+
+  
+/* ปรับส่วนโปรไฟล์: ซ่อนรูปมุมซ้าย และขยายรูปกรอบทองตรงกลาง */
+.hero-banner { display: none !important; }
+.hero-content { padding-left: 0 !important; min-height: 0 !important; }
+img[alt="รูปโปรไฟล์กรอบทอง"] {
+  display: block !important;
+  width: 190px !important;
+  height: 250px !important;
+  object-fit: cover !important;
+  margin: 18px auto 18px !important;
+}
+@media (max-width: 600px) {
+  img[alt="รูปโปรไฟล์กรอบทอง"] {
+    width: 170px !important;
+    height: 225px !important;
+  }
+}
+
+
+/* Clean test-only layout */
+body { padding: 36px 18px 60px; }
+.container { max-width: 900px; }
+.hero, .notice, footer, .bubble { display: none !important; }
+.tests { grid-template-columns: 1fr; gap: 16px; }
+.test-card { padding: 20px 24px; }
+.test-head { margin-bottom: 0; }
+.test-name { gap: 0; }
+.test-title h2 { margin: 0; }
+.test-title p, .status, .test-number { display: none !important; }
+.actions { grid-template-columns: 1fr; }
+.action.lesson, .custom-message-card { display: none !important; }
+.action.exam { width: 100%; }
+@media (max-width:650px) { body { padding: 20px 12px 40px; } .test-card { padding: 16px; } }
+
+
+
+/* ===== DARK / CYBER THEME ===== */
+:root { color-scheme: dark; }
+body {
+  min-height: 100vh;
+  padding: 56px 20px 72px;
+  color: #f4f7fb;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(0, 229, 255, .13), transparent 38%),
+    radial-gradient(ellipse at 90% 85%, rgba(139, 92, 246, .14), transparent 38%),
+    linear-gradient(145deg, #070a12 0%, #0b1020 48%, #080b13 100%);
+  background-attachment: fixed;
+}
+.container { max-width: 920px; }
+.tests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.tests::before {
+  content: "ENGLISH TESTS  /  01—08";
+  grid-column: 1 / -1;
+  display: block;
+  margin: 0 0 8px;
+  padding: 0 0 18px;
+  color: #00e5ff;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-align: center;
+  text-shadow: 0 0 22px rgba(0,229,255,.35);
+  border-bottom: 1px solid rgba(0,229,255,.22);
+}
+.test-card {
+  padding: 22px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(21,29,47,.96), rgba(12,17,30,.96));
+  border: 1px solid rgba(148,163,184,.18);
+  box-shadow: 0 12px 35px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.035);
+  animation: darkFade .65s ease both;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.test-card::after {
+  width: 125px; height: 125px; right: -55px; top: -60px;
+  background: radial-gradient(circle, rgba(0,229,255,.16), transparent 70%);
+}
+.test-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0,229,255,.55);
+  box-shadow: 0 16px 40px rgba(0,0,0,.42), 0 0 24px rgba(0,229,255,.09);
+}
+.test-head { margin: 0 0 15px; }
+.test-title h2 {
+  color: #f4f7fb;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.actions { display: grid; grid-template-columns: 1fr; }
+.action.exam {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  color: #071018;
+  background: linear-gradient(100deg, #00e5ff, #7df9ff);
+  border: 1px solid rgba(125,249,255,.8);
+  box-shadow: 0 5px 18px rgba(0,229,255,.16);
+  text-decoration: none;
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+.action.exam:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 25px rgba(0,229,255,.28);
+}
+.action.exam .action-icon { filter: grayscale(1); }
+.action.exam .action-text strong { color: #071018; font-weight: 700; }
+.action.exam .arrow { color: #071018; }
+@keyframes darkFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 650px) {
+  body { padding: 30px 14px 45px; }
+  .tests { grid-template-columns: 1fr; gap: 14px; }
+  .test-card { padding: 18px; }
+}
+
+</style>
+</head>
+<body>
+<main class="container">
+<section class="tests">
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 1</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test1/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบ Test 1</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 2</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test2/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบ Test 2</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 3</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test3/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบ Test 3</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 4</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test4/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบ Test 4</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 5</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test5/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบ Test 5</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 6</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test6/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบ Test 6</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 7</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test7/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบ Test 7</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+<article class="test-card">
+  <div class="test-head">
+    <div class="test-name"><div class="test-title"><h2>English Test 8</h2></div></div>
+  </div>
+  <div class="actions">
+    <a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test8/" target="_blank" rel="noopener noreferrer">
+      <div class="action-icon">📝</div>
+      <div class="action-text"><strong>ทำข้อสอบบทที่ 8</strong></div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+</article>
+
+</section>
+</main>
+</body>
+</html>
