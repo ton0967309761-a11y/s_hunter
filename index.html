@@ -378,11 +378,11 @@
         .hero-banner {
             background: linear-gradient(135deg, #475d72 0%, #324558 100%);
             border-radius: 26px;
-            padding: 18px 26px 0;
+            padding: 20px 26px;
             display: grid;
-            grid-template-columns: 200px 1fr 130px;
+            grid-template-columns: 164px 1fr 120px;
             align-items: center;
-            gap: 18px;
+            gap: 22px;
             min-height: 184px;
             overflow: hidden;
             position: relative;
@@ -393,17 +393,20 @@
         }
 
         .hero-character img {
-            width: 164px;
-            height: 168px;
+            width: 148px;
+            height: 148px;
             object-fit: cover;
-            object-position: center 15%;
-            border-radius: 22px 22px 0 0;
-            box-shadow: 0 10px 24px rgba(10, 18, 28, 0.35);
+            object-position: center 12%;
+            border-radius: 24px;
+            border: 3px solid rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 12px 24px rgba(10, 18, 28, 0.38),
+                inset 0 2px 4px rgba(255, 255, 255, 0.25);
             display: block;
         }
 
         .hero-copy {
-            padding-bottom: 18px;
+            padding-bottom: 0;
         }
 
         .hero-copy h2 {
@@ -1005,7 +1008,7 @@
 
             <!-- Hero Banner -->
             <section class="hero-banner">
-                <div class="hero-character" style="align-self:end;display:flex;justify-content:center;align-items:flex-end;height:174px;">
+                <div class="hero-character" style="display:flex;justify-content:center;align-items:center;">
                     <img src="assets/aryan-profile.jpg" alt="Aryan">
                 </div>
                 <div class="hero-copy">
