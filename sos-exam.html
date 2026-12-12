@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Test 1-8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Prompt", sans-serif;
+      min-height: 100vh;
+      padding: 56px 20px 72px;
+      color: #f4f7fb;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(0, 229, 255, .13), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(139, 92, 246, .14), transparent 38%),
+        linear-gradient(145deg, #070a12 0%, #0b1020 48%, #080b13 100%);
+      background-attachment: fixed;
+    }
+    :root { color-scheme: dark; }
+    .container { width: 100%; max-width: 920px; margin: auto; }
+    .tests {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .tests::before {
+      content: "ENGLISH TESTS  /  01—08";
+      grid-column: 1 / -1;
+      display: block;
+      margin: 0 0 8px;
+      padding: 0 0 18px;
+      color: #00e5ff;
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-align: center;
+      text-shadow: 0 0 22px rgba(0,229,255,.35);
+      border-bottom: 1px solid rgba(0,229,255,.22);
+    }
+    .test-card {
+      position: relative;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(21,29,47,.96), rgba(12,17,30,.96));
+      border: 1px solid rgba(148,163,184,.18);
+      box-shadow: 0 12px 35px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.035);
+      overflow: hidden;
+      animation: darkFade .65s ease both;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .test-card::after {
+      content: "";
+      position: absolute;
+      width: 125px; height: 125px; right: -55px; top: -60px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(0,229,255,.16), transparent 70%);
+      pointer-events: none;
+    }
+    .test-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,229,255,.55);
+      box-shadow: 0 16px 40px rgba(0,0,0,.42), 0 0 24px rgba(0,229,255,.09);
+    }
+    .test-head { margin: 0 0 15px; }
+    .test-title h2 { color: #f4f7fb; font-size: 19px; font-weight: 600; letter-spacing: .02em; }
+    .actions { display: grid; grid-template-columns: 1fr; }
+    .action.exam {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 54px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      color: #071018;
+      background: linear-gradient(100deg, #00e5ff, #7df9ff);
+      border: 1px solid rgba(125,249,255,.8);
+      box-shadow: 0 5px 18px rgba(0,229,255,.16);
+      text-decoration: none;
+      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+    .action.exam:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 25px rgba(0,229,255,.28);
+    }
+    .action-icon {
+      width: 48px; height: 48px; min-width: 48px;
+      display: flex; justify-content: center; align-items: center;
+      background: white; border-radius: 15px; font-size: 23px;
+      filter: grayscale(1);
+    }
+    .action-text { flex: 1; }
+    .action.exam .action-text strong { color: #071018; font-weight: 700; font-size: 15px; }
+    .arrow { font-size: 20px; color: #071018; transition: transform .25s ease; }
+    .action:hover .arrow { transform: translateX(5px); }
+    @keyframes darkFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 650px) {
+      body { padding: 30px 14px 45px; }
+      .tests { grid-template-columns: 1fr; gap: 14px; }
+      .test-card { padding: 18px; }
+    }
+</style>
+</head>
+<body>
+<main class="container">
+<section class="tests">
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 1</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test1/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบ Test 1</strong></div><div class="arrow">→</div></a></div></article>
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 2</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test2/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบ Test 2</strong></div><div class="arrow">→</div></a></div></article>
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 3</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test3/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบ Test 3</strong></div><div class="arrow">→</div></a></div></article>
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 4</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test4/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบ Test 4</strong></div><div class="arrow">→</div></a></div></article>
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 5</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test5/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบ Test 5</strong></div><div class="arrow">→</div></a></div></article>
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 6</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test6/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบ Test 6</strong></div><div class="arrow">→</div></a></div></article>
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 7</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test7/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบ Test 7</strong></div><div class="arrow">→</div></a></div></article>
+<article class="test-card"><div class="test-head"><div class="test-name"><div class="test-title"><h2>English Test 8</h2></div></div></div><div class="actions"><a class="action exam" href="https://ton0967309761-a11y.github.io/english-Test8/" target="_blank" rel="noopener noreferrer"><div class="action-icon">📝</div><div class="action-text"><strong>ทำข้อสอบบทที่ 8</strong></div><div class="arrow">→</div></a></div></article>
+</section>
+</main>
+</body>
+</html>
