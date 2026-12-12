@@ -1031,213 +1031,28 @@
 
             <!-- Dashboard Content -->
             <div id="dashboardContent" style="display:flex;flex-direction:column;gap:18px;">
-            <!-- 4 KPI Cards -->
-            <section class="kpi-grid">
-                <article class="kpi-card kpi-teal">
-                    <div class="kpi-icon teal">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
-                    </div>
-                    <div class="kpi-label">Songs Played</div>
-                    <div class="kpi-value">1,248</div>
-                    <div class="kpi-sub">+16% this week</div>
-                </article>
+                <!-- 4 Empty KPI Cards -->
+                <section class="kpi-grid">
+                    <article class="kpi-card kpi-teal" style="min-height:140px;"></article>
+                    <article class="kpi-card kpi-silver" style="min-height:140px;"></article>
+                    <article class="kpi-card kpi-ice" style="min-height:140px;"></article>
+                    <article class="kpi-card kpi-indigo" style="min-height:140px;"></article>
+                </section>
 
-                <article class="kpi-card kpi-silver">
-                    <div class="kpi-icon silver">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    </div>
-                    <div class="kpi-label">Favorites</div>
-                    <div class="kpi-value">128</div>
-                    <div class="kpi-sub">+8 this week</div>
-                </article>
+                <!-- 2 Empty Middle Panels -->
+                <section class="charts-grid">
+                    <article class="clay-panel" style="min-height:210px;"></article>
+                    <article class="clay-panel" style="min-height:210px;"></article>
+                </section>
 
-                <article class="kpi-card kpi-ice">
-                    <div class="kpi-icon ice">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
-                    </div>
-                    <div class="kpi-label">Hours Listened</div>
-                    <div class="kpi-value">34.6</div>
-                    <div class="kpi-sub">+6.2 this week</div>
-                </article>
+                <!-- 2 Empty Bottom Panels -->
+                <section class="bottom-grid">
+                    <article class="clay-panel" style="min-height:240px;"></article>
+                    <article class="clay-panel" style="min-height:240px;"></article>
+                </section>
 
-                <article class="kpi-card kpi-indigo">
-                    <div class="kpi-icon indigo">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2s.5 3-2 5.5c-2.5 2.5-3.5 5-3.5 7.5a5 5 0 0010 0c0-3-2-5.5-2-5.5s-.5 2-2 2.5c0-3 1.5-6-.5-10z"/></svg>
-                    </div>
-                    <div class="kpi-label">Current Streak</div>
-                    <div class="kpi-value">7</div>
-                    <div class="kpi-sub neutral">days in a row</div>
-                </article>
-            </section>
-
-            <!-- Charts Row -->
-            <section class="charts-grid">
-                <article class="clay-panel">
-                    <div class="panel-head">
-                        <h3>Listening Overview</h3>
-                        <button class="pill-btn" type="button">This Week ⌄</button>
-                    </div>
-                    <div class="bar-chart">
-                        <div class="y-axis">
-                            <span>6h</span>
-                            <span>4h</span>
-                            <span>2h</span>
-                            <span>0</span>
-                        </div>
-                        <div class="bars-area">
-                            <div class="bar-col">
-                                <div class="bar-capsule" style="height: 62px; background: linear-gradient(180deg, #dce8f0, #b8cad6);"></div>
-                                <span class="bar-day">Mon</span>
-                            </div>
-                            <div class="bar-col">
-                                <div class="bar-capsule" style="height: 84px; background: linear-gradient(180deg, #98d0d7, #6eb2ba);"></div>
-                                <span class="bar-day">Tue</span>
-                            </div>
-                            <div class="bar-col">
-                                <div class="bar-capsule" style="height: 70px; background: linear-gradient(180deg, #74b4c0, #4e8c99);"></div>
-                                <span class="bar-day">Wed</span>
-                            </div>
-                            <div class="bar-col">
-                                <div class="bar-capsule" style="height: 98px; background: linear-gradient(180deg, #5793a3, #376d7c);"></div>
-                                <span class="bar-day">Thu</span>
-                            </div>
-                            <div class="bar-col">
-                                <div class="bar-capsule" style="height: 68px; background: linear-gradient(180deg, #7daed1, #5a8bb0);"></div>
-                                <span class="bar-day">Fri</span>
-                            </div>
-                            <div class="bar-col">
-                                <div class="bar-capsule" style="height: 88px; background: linear-gradient(180deg, #5d8ea6, #3d6b82);"></div>
-                                <span class="bar-day">Sat</span>
-                            </div>
-                            <div class="bar-col">
-                                <div class="bar-capsule" style="height: 74px; background: linear-gradient(180deg, #6968a8, #4b4a86);"></div>
-                                <span class="bar-day">Sun</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="clay-panel">
-                    <div class="panel-head">
-                        <h3>Top Genres</h3>
-                    </div>
-                    <div class="donut-wrap">
-                        <div class="donut-3d">
-                            <div class="donut-hole"></div>
-                        </div>
-                        <div class="genre-legend">
-                            <div class="legend-row">
-                                <span class="legend-left"><span class="legend-dot" style="background:#639bd1;"></span>Pop</span>
-                                <span class="legend-pct">45%</span>
-                            </div>
-                            <div class="legend-row">
-                                <span class="legend-left"><span class="legend-dot" style="background:#478a9c;"></span>Lo-fi</span>
-                                <span class="legend-pct">25%</span>
-                            </div>
-                            <div class="legend-row">
-                                <span class="legend-left"><span class="legend-dot" style="background:#7672b5;"></span>Hip Hop</span>
-                                <span class="legend-pct">15%</span>
-                            </div>
-                            <div class="legend-row">
-                                <span class="legend-left"><span class="legend-dot" style="background:#9db1be;"></span>Rock</span>
-                                <span class="legend-pct">10%</span>
-                            </div>
-                            <div class="legend-row">
-                                <span class="legend-left"><span class="legend-dot" style="background:#73b1a8;"></span>Other</span>
-                                <span class="legend-pct">5%</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </section>
-
-            <!-- Bottom Content Row -->
-            <section class="bottom-grid">
-                <article class="clay-panel">
-                    <div class="panel-head">
-                        <h3>Recently Played</h3>
-                        <button class="pill-btn" type="button">See All</button>
-                    </div>
-                    <div class="track-list">
-                        <div class="track-row">
-                            <div class="track-left">
-                                <img class="track-thumb" src="assets/thumb-sunset.jpg" alt="Sunset Drive">
-                                <div>
-                                    <div class="track-title">Sunset Drive</div>
-                                    <div class="track-artist">Lofi Chill</div>
-                                </div>
-                            </div>
-                            <button class="mini-play" type="button" aria-label="Play Sunset Drive">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                        </div>
-
-                        <div class="track-row">
-                            <div class="track-left">
-                                <img class="track-thumb" src="assets/thumb-golden.jpg" alt="Golden Hour">
-                                <div>
-                                    <div class="track-title">Golden Hour</div>
-                                    <div class="track-artist">JVKE</div>
-                                </div>
-                            </div>
-                            <button class="mini-play" type="button" aria-label="Play Golden Hour">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                        </div>
-
-                        <div class="track-row">
-                            <div class="track-left">
-                                <img class="track-thumb" src="assets/thumb-coffee.jpg" alt="Coffee Shop">
-                                <div>
-                                    <div class="track-title">Coffee Shop</div>
-                                    <div class="track-artist">Beabadoobee</div>
-                                </div>
-                            </div>
-                            <button class="mini-play" type="button" aria-label="Play Coffee Shop">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="clay-panel">
-                    <div class="panel-head">
-                        <h3>Daily Mix</h3>
-                        <button class="pill-btn" type="button">See All</button>
-                    </div>
-                    <div class="daily-mix-box">
-                        <img src="assets/daily-mix.jpg" alt="Chill Vibes">
-                        <div class="daily-mix-overlay">
-                            <div>
-                                <h4>Chill Vibes</h4>
-                                <span>80 songs</span>
-                            </div>
-                            <button class="mix-play-btn" type="button" aria-label="Play Daily Mix">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </article>
-            </section>
-
-            <!-- Bottom Discover Banner -->
-            <section class="discover-banner">
-                <div class="discover-left">
-                    <div class="star-clay">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                            <path d="M24 4L29.7 15.6L42.5 17.5L33.2 26.5L35.4 39.2L24 33.2L12.6 39.2L14.8 26.5L5.5 17.5L18.3 15.6L24 4Z" fill="#DCE5EC" stroke="#B6C6D4" stroke-width="2" stroke-linejoin="round"/>
-                            <circle cx="20.5" cy="22.5" r="1.8" fill="#324658"/>
-                            <circle cx="27.5" cy="22.5" r="1.8" fill="#324658"/>
-                            <path d="M21 26.5C22.2 28 25.8 28 27 26.5" stroke="#324658" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h3>Discover new music ✨</h3>
-                        <p>Made just for you</p>
-                    </div>
-                </div>
-                <button class="btn-explore" type="button">Explore Now</button>
-            </section>
+                <!-- Empty Bottom Banner -->
+                <section class="discover-banner" style="min-height:76px;"></section>
             </div>
 
             <!-- My Game Content (empty) -->
