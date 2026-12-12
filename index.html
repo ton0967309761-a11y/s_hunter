@@ -1281,12 +1281,12 @@
             document.getElementById('pageTitle').textContent = tab;
             const dash = document.getElementById('dashboardContent');
             const game = document.getElementById('myGameContent');
-            if (tab === 'My Game') {
-                dash.style.display = 'none';
-                game.style.display = 'block';
-            } else {
+            if (tab === 'Dashboard') {
                 dash.style.display = 'flex';
                 game.style.display = 'none';
+            } else {
+                dash.style.display = 'none';
+                game.style.display = 'block';
             }
             closeSidebar();
         });
