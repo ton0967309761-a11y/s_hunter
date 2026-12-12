@@ -1124,7 +1124,7 @@
             sosError.style.display = 'none';
             const code = sosCodeInput.value.trim();
             try {
-                const res = await fetch('sos-passwords.json', { cache: 'no-store' });
+                const res = await fetch('sos-passwords.json?t=' + Date.now(), { cache: 'no-store' });
                 const codes = await res.json();
                 const valid = Array.isArray(codes) && code !== '' && codes.some(c => String(c).trim() === code);
                 if (valid) {
