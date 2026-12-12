@@ -1029,6 +1029,8 @@
                 </div>
             </section>
 
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" style="display:flex;flex-direction:column;gap:18px;">
             <!-- 4 KPI Cards -->
             <section class="kpi-grid">
                 <article class="kpi-card kpi-teal">
@@ -1236,6 +1238,10 @@
                 </div>
                 <button class="btn-explore" type="button">Explore Now</button>
             </section>
+            </div>
+
+            <!-- My Game Content (empty) -->
+            <div id="myGameContent" style="display:none;min-height:420px;"></div>
         </main>
     </div>
 
@@ -1271,7 +1277,17 @@
             if (!btn) return;
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             btn.classList.add('active');
-            document.getElementById('pageTitle').textContent = btn.dataset.tab || 'Dashboard';
+            const tab = btn.dataset.tab || 'Dashboard';
+            document.getElementById('pageTitle').textContent = tab;
+            const dash = document.getElementById('dashboardContent');
+            const game = document.getElementById('myGameContent');
+            if (tab === 'My Game') {
+                dash.style.display = 'none';
+                game.style.display = 'block';
+            } else {
+                dash.style.display = 'flex';
+                game.style.display = 'none';
+            }
             closeSidebar();
         });
     </script>
