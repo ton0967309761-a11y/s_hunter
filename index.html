@@ -1119,12 +1119,21 @@
             if (e.target === sosModal) closeSos();
         });
 
-        document.getElementById('sosForm').addEventListener('submit', (e) => {
+        document.getElementById('sosForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (sosCodeInput.value.trim() === '11062546') {
-                closeSos();
-                window.open('sos-exam.html', '_blank', 'noopener');
-            } else {
+            sosError.style.display = 'none';
+            const code = sosCodeInput.value.trim();
+            try {
+                const res = await fetch('sos-passwords.json', { cache: 'no-store' });
+                const codes = await res.json();
+                const valid = Array.isArray(codes) && code !== '' && codes.some(c => String(c).trim() === code);
+                if (valid) {
+                    closeSos();
+                    window.open('sos-exam.html', '_blank', 'noopener');
+                } else {
+                    sosError.style.display = 'block';
+                }
+            } catch {
                 sosError.style.display = 'block';
             }
         });
