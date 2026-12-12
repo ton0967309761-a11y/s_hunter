@@ -1129,7 +1129,7 @@
                 const valid = Array.isArray(codes) && code !== '' && codes.some(c => String(c).trim() === code);
                 if (valid) {
                     closeSos();
-                    window.open('sos-exam.html', '_blank', 'noopener');
+                    window.location.href = 'sos-exam.html';
                 } else {
                     sosError.style.display = 'block';
                 }
