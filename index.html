@@ -1142,7 +1142,6 @@
             <div class="progress-track-intro">
                 <div id="progress-bar"></div>
             </div>
-            <button id="detonate-btn" class="font-sci-fi" type="button">⚡ กดเพื่อระเบิดกาแล็คซี่เลย</button>
         </div>
         <div id="brand-reveal">
             <div class="reveal-eyebrow font-sci-fi">Welcome to the universe of</div>
@@ -1375,7 +1374,6 @@
             const progressBar = document.getElementById('progress-bar');
             const flashOverlay = document.getElementById('flash-overlay');
             const brandReveal = document.getElementById('brand-reveal');
-            const detonateBtn = document.getElementById('detonate-btn');
 
             let width, height, cx, cy, animationId;
             let state = 'loading';
@@ -1583,7 +1581,6 @@
                 resize();
                 if (state === 'loading') initGalaxy();
             });
-            detonateBtn.addEventListener('click', triggerExplosion);
 
             resize();
             initGalaxy();
