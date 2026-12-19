@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบเทคโนโลยีสารสนเทศและคอมพิวเตอร์เบื้องต้น</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            font-family: 'Sarabun', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(0px);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6">
+
+    <!-- Main Container -->
+    <main class="w-full max-w-3xl bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden fade-in">
+        
+        <!-- 1. START SCREEN -->
+        <section id="start-screen" class="p-8 sm:p-12 text-center">
+            <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+            </div>
+            
+            <span class="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm font-heading font-medium mb-4">
+                แบบทดสอบออนไลน์ (Interactive Quiz)
+            </span>
+            
+            <h1 class="text-2xl sm:text-3xl font-heading font-bold text-slate-800 mb-3 leading-snug">
+                แบบทดสอบเทคโนโลยีสารสนเทศ<br class="hidden sm:inline">และคอมพิวเตอร์เบื้องต้น
+            </h1>
+            
+            <p class="text-slate-500 text-base sm:text-lg mb-8 max-w-lg mx-auto">
+                รวบรวมแนวข้อสอบจำนวน <strong id="total-questions-badge" class="text-blue-600">0</strong> ข้อ พร้อมระบบตรวจคำตอบและเฉลยทันที เพื่อเตรียมความพร้อมก่อนลงสนามสอบจริง
+            </p>
+
+            <!-- Options Box -->
+            <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 mb-8 max-w-md mx-auto border border-slate-100 text-left space-y-3">
+                <label class="flex items-center justify-between cursor-pointer select-none">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-white rounded-lg shadow-sm text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-heading font-medium text-slate-800 text-sm sm:text-base">สลับลำดับข้อสอบ</p>
+                            <p class="text-xs text-slate-500">สุ่มลำดับคำถามใหม่ทุกครั้งที่เริ่ม</p>
+                        </div>
+                    </div>
+                    <input type="checkbox" id="shuffle-questions-toggle" class="w-5 h-5 accent-blue-600 rounded cursor-pointer">
+                </label>
+                
+                <div class="border-t border-slate-200/60"></div>
+
+                <label class="flex items-center justify-between cursor-pointer select-none">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-white rounded-lg shadow-sm text-blue-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="font-heading font-medium text-slate-800 text-sm sm:text-base">สลับตัวเลือก ก-ง</p>
+                            <p class="text-xs text-slate-500">สุ่มลำดับช้อยส์ในแต่ละข้อ (ยกเว้น "ถูกทุกข้อ")</p>
+                        </div>
+                    </div>
+                    <input type="checkbox" id="shuffle-options-toggle" class="w-5 h-5 accent-blue-600 rounded cursor-pointer">
+                </label>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-heading font-semibold text-lg rounded-2xl shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2 mx-auto">
+                <span>เริ่มทำข้อสอบ</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </button>
+        </section>
+
+        <!-- 2. QUIZ SCREEN -->
+        <section id="quiz-screen" class="hidden">
+            <div class="bg-slate-50 px-6 sm:px-8 py-4 border-b border-slate-100">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg font-heading font-semibold text-sm">
+                            ข้อที่ <span id="current-q-num">1</span> / <span id="total-q-num">91</span>
+                        </span>
+                        <span id="live-score-badge" class="px-3 py-1 bg-emerald-50 text-emerald-700 rounded-lg font-heading font-medium text-xs sm:text-sm hidden sm:inline-block">
+                            ถูก: <span id="score-correct">0</span> | ผิด: <span id="score-wrong">0</span>
+                        </span>
+                    </div>
+                    <button onclick="confirmFinishEarly()" class="text-sm font-heading font-medium text-slate-500 hover:text-blue-600 transition-colors flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-slate-200/50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>สรุปผล</span>
+                    </button>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-blue-600 rounded-full transition-all duration-300 ease-out" style="width: 1%;"></div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 fade-in" id="question-container">
+                <h2 id="question-text" class="font-heading text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed mb-6">
+                    กำลังโหลดคำถาม...
+                </h2>
+                <div id="options-container" class="space-y-3"></div>
+                <div id="feedback-banner" class="hidden mt-5 p-4 rounded-2xl border text-sm sm:text-base font-medium flex items-start gap-3">
+                    <div id="feedback-icon" class="shrink-0 mt-0.5"></div>
+                    <div id="feedback-text"></div>
+                </div>
+            </div>
+
+            <div class="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+                <button id="prev-btn" onclick="prevQuestion()" class="px-4 sm:px-5 py-2.5 rounded-xl font-heading font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 active:scale-[0.98] transition-all flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>ย้อนกลับ</span>
+                </button>
+
+                <button id="next-btn" onclick="nextQuestion()" class="px-5 sm:px-7 py-2.5 rounded-xl font-heading font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] shadow-md shadow-blue-600/20 transition-all flex items-center gap-1.5">
+                    <span id="next-btn-text">ข้อถัดไป</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. RESULT SCREEN -->
+        <section id="result-screen" class="hidden p-8 sm:p-12 text-center fade-in">
+            <div id="result-emoji-box" class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-5 text-5xl shadow-inner bg-blue-50">
+                🎉
+            </div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-slate-800 mb-2">สรุปผลคะแนนการทดสอบ</h2>
+            <p id="result-message" class="text-slate-600 text-base sm:text-lg mb-8">ยอดเยี่ยมมากครับ!</p>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+                <div class="bg-blue-50/70 border border-blue-100 rounded-2xl p-4">
+                    <p class="text-xs sm:text-sm text-blue-600 font-heading font-medium mb-1">คะแนนรวม</p>
+                    <p class="text-2xl sm:text-3xl font-heading font-bold text-blue-700">
+                        <span id="final-score">0</span><span class="text-base font-normal text-blue-400">/<span id="final-total">0</span></span>
+                    </p>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-4">
+                    <p class="text-xs sm:text-sm text-emerald-600 font-heading font-medium mb-1">เปอร์เซ็นต์</p>
+                    <p class="text-2xl sm:text-3xl font-heading font-bold text-emerald-700">
+                        <span id="final-percent">0</span>%
+                    </p>
+                </div>
+                <div class="bg-rose-50/70 border border-rose-100 rounded-2xl p-4">
+                    <p class="text-xs sm:text-sm text-rose-600 font-heading font-medium mb-1">ตอบผิด</p>
+                    <p class="text-2xl sm:text-3xl font-heading font-bold text-rose-700">
+                        <span id="final-wrong">0</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="review-wrong-btn" onclick="openReviewScreen()" class="w-full sm:w-auto px-7 py-3.5 bg-white hover:bg-slate-50 text-slate-700 border-2 border-slate-200 font-heading font-semibold rounded-2xl transition-all flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>ดูข้อที่ตอบผิด (<span id="review-count">0</span>)</span>
+                </button>
+                <button onclick="restartQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-heading font-semibold rounded-2xl shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>ทำข้อสอบใหม่อีกครั้ง</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. REVIEW WRONG ANSWERS SCREEN -->
+        <section id="review-screen" class="hidden fade-in">
+            <div class="bg-slate-50 px-6 sm:px-8 py-5 border-b border-slate-100 flex items-center justify-between sticky top-0 z-10">
+                <div>
+                    <h2 class="font-heading text-lg sm:text-xl font-bold text-slate-800">ทบทวนข้อที่ตอบผิด</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">ตรวจสอบคำตอบที่ถูกต้องเพื่อจำไว้ใช้ในการสอบ</p>
+                </div>
+                <button onclick="backToResult()" class="px-4 py-2 bg-white border border-slate-200 hover:bg-slate-100 rounded-xl text-sm font-heading font-medium text-slate-700 transition-colors">
+                    กลับหน้าสรุปผล
+                </button>
+            </div>
+
+            <div id="review-list" class="p-6 sm:p-8 space-y-5 max-h-[65vh] overflow-y-auto"></div>
+
+            <div class="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-100 flex justify-center">
+                <button onclick="restartQuiz()" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-heading font-semibold rounded-xl shadow-md shadow-blue-600/20 transition-all">
+                    ทำข้อสอบใหม่อีกครั้ง
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl fade-in text-center">
+            <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-slate-800 mb-2">ต้องการสรุปผลคะแนนตอนนี้?</h3>
+            <p id="confirm-modal-desc" class="text-sm text-slate-500 mb-6">คุณยังทำข้อสอบไม่ครบทุกข้อ หากสรุปผลตอนนี้ข้อที่ยังไม่ตอบจะถือว่ายังไม่ได้คะแนน</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading font-medium rounded-xl transition-colors">
+                    ทำต่อ
+                </button>
+                <button onclick="finishQuiz()" class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-heading font-semibold rounded-xl transition-colors">
+                    สรุปผลเลย
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-6 text-center text-xs text-slate-400 font-sans">
+        แบบทดสอบเทคโนโลยีสารสนเทศและคอมพิวเตอร์เบื้องต้น • ออกแบบเพื่อการฝึกฝนและทบทวนบทเรียน
+    </footer>
+
+    <script>
+        const RAW_QUESTIONS = [
+            { q: "การพัฒนาการใช้งานคอมพิวเตอร์ในสาขาชีวสารสนเทศ (Bioinformatics) มุ่งเชื่อมโยงการสั่งงานคอมพิวเตอร์กับสิ่งใด", options: ["เครือข่ายคอมพิวเตอร์", "อุปกรณ์เคลื่อนที่", "สมองของมนุษย์", "เลขประจำตัวประชาชน"], answer: "สมองของมนุษย์" },
+            { q: "ข้อใดคือความหมายของ พาณิชย์อิเล็กทรอนิกส์", options: ["การซื้อขายสินค้าและบริการโดยผ่านทางร้านค้า", "การซื้อขายสินค้าและบริการผ่านสื่ออิเล็กทรอนิกส์", "การขายสินค้าและบริการโดยผู้ขายนำสินค้าไปเสนอขายด้วยตนเอง", "การซื้อขายสินค้าแบบชำระเงินมาแล้วจึงจัดส่งสินค้าไปให้"], answer: "การซื้อขายสินค้าและบริการผ่านสื่ออิเล็กทรอนิกส์" },
+            { q: "ในกรณีที่ต้องการกำหนดภาพเคลื่อนไหวของสไลด์ต้องคลิกเลือกที่แท็บเครื่องมือใด", options: ["Animation", "Transition", "Slide Show", "Review"], answer: "Transition" },
+            { q: "พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ ประกอบไปด้วย กี่มาตรา", options: ["40", "50", "20", "30"], answer: "30" },
+            { q: "ข้อใดต่อไปนี้ มิใช่ Software as a Service (SaaS)", options: ["Adobe", "Google Drive", "Dropbox", "iCloud"], answer: "Adobe" },
+            { q: "ประโยชน์ของสารสนเทศคือข้อใด", options: ["ใช้ในการพิจารณา ผลการดำเนินงานที่เกิดขึ้นจริง", "ช่วยในการตัดสินใจการวางแผนงาน", "ใช้ในการเตรียมวางแผนงาน", "ถูกทุกข้อ"], answer: "ถูกทุกข้อ" },
+            { q: "ในอนาคตการใช้เทคโนโลยีสารสนเทศในด้านของฮาร์ดแวร์คอมพิวเตอร์ผู้ใช้จะนิยมใช้แท็บเล็ตและสมาร์ทโฟนมากขึ้น ดังนั้นธุรกิจที่ได้รับผลกระทบโดยตรงจะต้องปรับตัวรับสถานการณ์นี้คือธุรกิจใด", options: ["ร้านให้บริการเกม", "ร้านขายเครื่องใช้ไฟฟ้า", "ร้านขายคอมพิวเตอร์", "ถูกทุกข้อ"], answer: "ถูกทุกข้อ" },
+            { q: "ข้อมูลและสารสนเทศ ต่างกันอย่างไร", options: ["มีการเปลี่ยนแปลงตลอดเวลา", "มีการรับรองข้อมูลที่ถูกต้อง", "สิ่งที่เป็นประโยชน์ต่อผู้ใช้", "ความเป็นจริงของข้อมูล"], answer: "สิ่งที่เป็นประโยชน์ต่อผู้ใช้" },
+            { q: "ในการสร้างข้อความในสไลด์ต้องใช้เครื่องมือใด", options: ["Text box", "Text Crop", "Text Orientation", "Text Wrap"], answer: "Text box" },
+            { q: "ถ้านักศึกษาต้องการสืบค้นสารสนเทศจากชื่อผู้แต่ง นักศึกษาต้องเลือกประเภทการสืบค้นแบบใด", options: ["Title", "Publisher", "Subject", "Author"], answer: "Author" },
+            { q: "ถ้านักศึกษาต้องการข้อมูลจากบทความวารสาร จะต้องค้นจากฐานข้อมูลใด จึงจะได้รับข้อมูลตรงตามความต้องการ", options: ["ฐานข้อมูล ProQuest Dissertation & Theses", "ฐานข้อมูลบทความ", "ฐานข้อมูลดรรชนีวารสาร", "ฐานข้อมูลหนังสือและสิ่งพิมพ์ต่อเนื่อง"], answer: "ฐานข้อมูลดรรชนีวารสาร" },
+            { q: "ข้อใดต่อไปนี้ มิใช่ องค์ประกอบของความมั่นคงปลอดภัยของสารสนเทศ", options: ["การบริหารความมั่นคงปลอดภัย", "ความมั่นคงปลอดภัยของข้อมูลและคอมพิวเตอร์", "ความมั่นคงปลอดภัยของผู้ใช้", "ความมั่นคงปลอดภัยเครือข่าย"], answer: "ความมั่นคงปลอดภัยของผู้ใช้" },
+            { q: "ข้อใดไม่สามารถทำได้ในการสร้าง Animation ให้กับวัตถุ", options: ["กำหนดเวลาในการแสดงผลของวัตถุ", "กำหนดลำดับการแสดงผลของวัตถุ", "กำหนดรูปแบบในการแสดงผลของวัตถุ", "กำหนดสีพื้นหลังในการแสดงผลของวัตถุ"], answer: "กำหนดสีพื้นหลังในการแสดงผลของวัตถุ" },
+            { q: "ข้อใดต่อไปนี้ เป็นนามสกุล Default ของไฟล์ เอกสารจากโปรแกรม Microsoft Word 2010", options: [".els", ".doc", ".pptx", ".docx"], answer: ".docx" },
+            { q: "โปรแกรม Microsoft Office PowerPoint เป็นโปรแกรมเหมาะกับงานประเภทใด", options: ["การจัดการฐานข้อมูล", "การนำเสนองาน", "การคำนวณ วิเคราะห์ข้อมูล", "การจัดพิมพ์เอกสาร"], answer: "การนำเสนองาน" },
+            { q: "สารสนเทศหมายถึงข้อใด", options: ["ข้อมูลคะแนน", "ข้อมูลความรู้ที่ได้รับการประมวลผลแล้ว", "ข้อมูลที่นำมาใช้ประโยชน์", "ข้อมูลที่มีการเปลี่ยนแปลง"], answer: "ข้อมูลความรู้ที่ได้รับการประมวลผลแล้ว" },
+            { q: "ข้อใดเป็นแหล่งสารสนเทศทั่วไปที่ให้ความรู้พื้นฐานในเรื่องต่างๆ ได้ดีที่สุด", options: ["สารานุกรมไทยฉบับราชบัณฑิตยสถาน", "บรรณานุกรมแห่งชาติ", "ดรรชนีวารสารไทย", "พจนานุกรมฉบับราชบัณฑิตยสถาน"], answer: "สารานุกรมไทยฉบับราชบัณฑิตยสถาน" },
+            { q: "ข้อใดไม่ใช่เทคโนโลยีการสื่อสารไร้สาย", options: ["ISP", "GPRS", "GSM", "4G"], answer: "ISP" },
+            { q: "นักศึกษาคิดว่าการปรับตัวของเราเองให้เข้ากับยุคเศรษฐกิจดิจิทัลข้อใดสำคัญที่สุด", options: ["มีทักษะด้าน ICT ที่เพียงพอ", "มีการใช้งานสื่อสังคมออนไลน์", "มีสมาร์ทโฟนใช้งาน", "ใช้อีเมลในการติดต่อสื่อสาร"], answer: "มีทักษะด้าน ICT ที่เพียงพอ" },
+            { q: "ถ้าต้องการใส่สูตรลงในเซลล์ต้องป้อนสัญลักษณ์ใดไว้ด้านหน้าคำสั่ง", options: ["?=", "!=", "&=", "="], answer: "=" },
+            { q: "ไฟล์ที่ได้จากการบันทึกในโปรแกรม Microsoft Office PowerPoint คือไฟล์นามสกุลใด", options: [".mdbx", ".xlsx", ".docx", ".pptx"], answer: ".pptx" },
+            { q: "นักศึกษาสามารถสืบค้นสารสนเทศประเภทรายงานการวิจัย และวิทยานิพนธ์ไทย ได้จากแหล่งใดจึงจะมีโอกาสพบมากที่สุด", options: ["บริการ World Wide Web", "Web OPAC ของห้องสมุดสถาบันอุดมศึกษา", "ฐานข้อมูลวิทยานิพนธ์ไทย", "ฐานข้อมูลสหบรรณานุกรม"], answer: "ฐานข้อมูลวิทยานิพนธ์ไทย" },
+            { q: "ข้อใดกล่าวถูกต้องเกี่ยวกับ cloud computing", options: ["มีเครื่องเซิร์ฟเวอร์กลางอยู่บนระบบอินเตอร์เน็ต", "สามารถใช้งานผ่านแทบเบล็ตเท่านั้น", "ถูกทุกข้อ", "เป็นเทคโนโลยีที่มีข้อจำกัดด้านสถานที่ใช้งาน"], answer: "มีเครื่องเซิร์ฟเวอร์กลางอยู่บนระบบอินเตอร์เน็ต" },
+            { q: "ในกรณีที่ต้องการสร้างการเชื่อมโยงการแสดงผลของสไลด์ต้องทำอย่างไรกับวัตถุ", options: ["Slidelink", "Objectlink", "Smartlink", "Hyperlink"], answer: "Hyperlink" },
+            { q: "กรณี “พนักงานได้ส่งข้อมูลส่วนตัวของลูกค้าไปยังหน่วยงานอื่น ซึ่งหน่วยงานที่ได้รับข้อมูลของลูกค้า โดยได้นำข้อมูลของลูกค้าไปใช้ประโยชน์ในทางที่ผิดทำให้เกิดความเสียหายแก่ลูกค้าและองค์กร” ลักษณะดังกล่าวถือได้ว่าเป็นการละเมิดตามข้อใด หากอ้างอิงตาม สามเหลี่ยม CIA (CIA Triad)", options: ["ความครบถ้วน (Integrity)", "การรักษาความลับ (Confidentiality)", "การพิสูจน์ตัวตนจริง", "ความพร้อมใช้งาน (Availability)"], answer: "การรักษาความลับ (Confidentiality)" },
+            { q: "ตัวอักษร ac.th ในเว็บไซด์ www.chula.ac.th สามารถสื่อความหมายได้ตรงตามข้อใดมากที่สุด", options: ["เป็นโดเมนที่จดทะเบียนสำหรับหน่วยงานภาครัฐ", "เป็นโดเมนที่จดทะเบียนสำหรับสถานศึกษาใน ประเทศไทย", "เป็นโดเมนที่จดทะเบียนสำหรับบุคคลทั่วไป", "เป็นโดเมนที่จดทะเบียนสำหรับธุรกิจเครือข่าย"], answer: "เป็นโดเมนที่จดทะเบียนสำหรับสถานศึกษาใน ประเทศไทย" },
+            { q: "ซอฟต์แวร์ระบบคืออะไร", options: ["ซอฟต์แวร์ที่ช่วยในการคำนวณทางคณิตศาสตร์", "ซอฟต์แวร์ที่ใช้จัดการหน่วยความจำในคอมพิวเตอร์", "ซอฟต์แวร์ที่ใช้เชื่อมต่อระหว่างผู้ใช้งานกับเครื่องพิมพ์", "ซอฟต์แวร์ที่ช่วยในการประมวลคำ"], answer: "ซอฟต์แวร์ที่ใช้จัดการหน่วยความจำในคอมพิวเตอร์" },
+            { q: "เครื่องมือการสืบค้นสารสนเทศในฐานข้อมูลออนไลน์ของห้องสมุดคือข้อใด", options: ["อินเตอร์เน็ต", "บัตรรายการ", "โอแพค (OPAC)", "ดรรชนีวารสาร"], answer: "โอแพค (OPAC)" },
+            { q: "ข้อใดคือโปรแกรม web browser", options: ["google forms", "google scholar", "google docs", "google chrome"], answer: "google chrome" },
+            { q: "ข้อใดแบ่งประเภทของหน่วยความจำได้ถูกต้องที่สุด", options: ["หน่วยความจำแบบลบเลือนได้และหน่วยความจำแบบไม่ลบเลือน", "หน่วยความจำแบบแม่เหล็กและหน่วยความจำแบบแฟลช", "หน่วยความจำหลักและหน่วยความจำสำรอง", "หน่วยความจำถาวรและหน่วยความจำสำรอง"], answer: "หน่วยความจำหลักและหน่วยความจำสำรอง" },
+            { q: "ข้อใดเป็นกระบวนการของสารสนเทศ", options: ["ข้อมูล > การประมวลผล", "ข้อมูล > สารสนเทศ > การประมวลผล", "ข้อมูล > สารสนเทศ", "ข้อมูล > การประมวลผล > สารสนเทศ"], answer: "ข้อมูล > การประมวลผล > สารสนเทศ" },
+            { q: "ข้อใดต่อไปนี้ไม่ใช่ทิศทางของวิทยาศาสตร์และเทคโนโลยีในสหัสวรรษใหม่", options: ["ด้านพลังงาน", "ด้านสุขภาพและอาหาร", "ด้านการติดต่อสื่อสาร", "ด้านอุตสาหกรรมหนัก"], answer: "ด้านอุตสาหกรรมหนัก" },
+            { q: "หากนักศึกษาต้องการสารสนเทศที่ทันสมัยที่สุด ที่มีให้บริการในห้องสมุด นักศึกษาจะใช้ทรัพยากรสารสนเทศประเภทใดดีที่สุด", options: ["หนังสือ", "สารานุกรม", "บทความวารสาร", "คู่มือ"], answer: "บทความวารสาร" },
+            { q: "ข้อใดต่อไปนี้ ไม่ใช่ ประเด็นของจริยธรรมที่เกี่ยวข้องกับเทคโนโลยีสารสนเทศ", options: ["ความเป็นส่วนตัว (Privacy)", "ความพร้อมใช้งาน (Availability)", "ความเป็นเจ้าของ (Property)", "ความถูกต้องแม่นยำ (Accuracy)"], answer: "ความพร้อมใช้งาน (Availability)" },
+            { q: "ข้อใดคือตัวอย่างการใช้งานเทคโนโลยี cloud computing", options: ["Youtube", "Google drive", "ถูกทุกข้อ", "iCloud"], answer: "ถูกทุกข้อ" },
+            { q: "โปรแกรม Microsoft Office Excel เป็นโปรแกรมเหมาะกับงานประเภทใด", options: ["การจัดพิมพ์เอกสาร", "การคำนวณ วิเคราะห์ข้อมูล", "การจัดการฐานข้อมูล", "การนำเสนองาน"], answer: "การคำนวณ วิเคราะห์ข้อมูล" },
+            { q: "หน่วยงานใดเป็นผู้กำหนดหมายเลขมาตรฐานสากลประจำหนังสือ (ISBN)", options: ["ศูนย์ข้อมูล", "สำนักพิมพ์", "หอสมุดแห่งชาติ", "กระทรวงการศึกษา"], answer: "หอสมุดแห่งชาติ" },
+            { q: "ข้อใดหมายถึง เทคโนโลยีประยุกต์เกี่ยวกับโครงสร้างขนาดเล็กจิ๋ว", options: ["เทคโนโลยีชีวภาพ", "เทคโนโลยีการเกษตร", "เทคโนโลยีสารสนเทศและการสื่อสาร", "นาโนเทคโนโลยี"], answer: "นาโนเทคโนโลยี" },
+            { q: "ข้อใดไม่ใช่ซอฟต์แวร์ระบบ", options: ["ระบบปฏิบัติการ", "โปรแกรมจัดการฐานข้อมูล", "โปรแกรมอรรถประโยชน์", "โปรแกรมแปลภาษา"], answer: "โปรแกรมจัดการฐานข้อมูล" },
+            { q: "ข้อใดต่อไปนี้ไม่ใช่สังคมออนไลน์ (Social network)", options: ["โปเกมอนโก", "วอตแอป", "อินสตาร์แกรม", "เฟสบุ๊ค"], answer: "โปเกมอนโก" },
+            { q: "ฮาร์ดดิสอยู่หน่วยใดของส่วนประกอบฮาร์ดแวร์คอมพิวเตอร์", options: ["หน่วยประมวลผลกลาง", "หน่วยรับข้อมูล", "หน่วยความจำ", "หน่วยแสดงผลลัพธ์"], answer: "หน่วยความจำ" },
+            { q: "ข้อใดต่อไปนี้ มิใช่ ภัยคุกคามที่มีต่อระบบสารสนเทศ", options: ["ภัยคุกคามต่อ Software", "ภัยคุกคามต่อ Hardware", "ภัยคุกคามต่อระบบข้อมูล", "ภัยคุกคามต่อ Peopleware"], answer: "ภัยคุกคามต่อ Peopleware" },
+            { q: "แผ่นงานในโปรแกรม Microsoft Office Excel เรียกว่าอะไร", options: ["Worksheet", "Sheetwork", "Sheet", "Works"], answer: "Worksheet" },
+            { q: "ข้อใดกล่าวถึงการศึกษาค้นคว้าได้ถูกต้อง", options: ["ก้องเกียรติสัมภาษณ์คุณลุงข้างบ้านเรื่องการปลูกกล้วยไม้", "สมยศสืบค้นหาความรู้ สารสนเทศ รวบรวมเรียบเรียง จัดระเบียบอย่างมีเหตุผล", "ยศกรฟังข่าวสารจากวิทยุ", "ผกามาศอ่านหนังสือแล้วนำมาเรียบเรียง"], answer: "สมยศสืบค้นหาความรู้ สารสนเทศ รวบรวมเรียบเรียง จัดระเบียบอย่างมีเหตุผล" },
+            { q: "กรณี “หากแฮกเกอร์หรือผู้ที่มาในระบบโดยไม่ได้รับอนุญาติเข้าทำการแก้ไข, เปลี่ยนแปลง, ทำลายข้อมูลในระบบ หรือ ในขณะที่กำลังเคลื่อนย้ายข้อมูล” ลักษณะดังกล่าวถือได้ว่าเป็นการละเมิดตามข้อใด หากอ้างอิงตาม สามเหลี่ยม CIA (CIA Triad)", options: ["การพิสูจน์ตัวตนจริง", "ความพร้อมใช้งาน (Availability)", "ความครบถ้วน (Integrity)", "การรักษาความลับ (Confidentiality)"], answer: "ความครบถ้วน (Integrity)" },
+            { q: "เมื่อสืบค้นคำสำคัญว่า “คอมพิวเตอร์” ได้ผลการสืบค้น 6000 รายการ นักศึกษาจะทำอย่างไร", options: ["ยกเลิกการสืบค้นแล้วไปหาหนังสือที่ชั้น", "กลับไปสืบค้นใหม่", "ทำการกรองและจำกัดการสืบค้นจากผลการสืบค้นนั้น", "เลือกสารสนเทศที่ตรงตามความต้องการทีละรายการ"], answer: "ทำการกรองและจำกัดการสืบค้นจากผลการสืบค้นนั้น" },
+            { q: "หากนักศึกษา ต้องทำการ Save เอกสาร Microsoft Word 2010 เป็น File นามสกุล .pdf นักศึกษาจะเลือกวิธีการตามข้อใด", options: ["ไฟล์ → บันทึก pdf", "ไฟล์ → บันทึก", "ไฟล์ → บันทึกเป็น → บันทึกเป็นชนิด pdf", "ไฟล์ → บันทึกเป็น pdf"], answer: "ไฟล์ → บันทึกเป็น → บันทึกเป็นชนิด pdf" },
+            { q: "ในการ สร้างเอกสารใหม่ แบบเอกสารเปล่า จะต้องเลือกเมนูหรือคำสั่งในข้อใด", options: ["File → Open → Blank Document", "File → Open → Blog Post", "File → New", "File → New → Blank Document"], answer: "File → New → Blank Document" },
+            { q: "ข้อใดต่อไปนี้ คือ ปีที่ประกาศใช้ พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์", options: ["พรบ.คอมพิวเตอร์ปี 2550", "พรบ.คอมพิวเตอร์ปี 2558", "พรบ.คอมพิวเตอร์ปี 2559", "พรบ.คอมพิวเตอร์ปี 2549"], answer: "พรบ.คอมพิวเตอร์ปี 2550" },
+            { q: "ฟังก์ชันที่ใช้ในการหาผลรวมคือฟังก์ชันใด", options: ["AutoSum", "SumAuto", "Count", "Countif"], answer: "AutoSum" },
+            { q: "ข้อใดต่อไปนี้ถูกต้องในการซื้อขายสินค้าแบบพาณิชย์อิเล็กทรอนิกส์", options: ["สามารถสัมผัสหรือทดลองสินค้าก่อนตัดสินใจซื้อได้โดยตรง", "เมื่อสั่งซื้อแล้วได้รับสินค้าในทันที", "เปิดชมและสั่งซื้อสินค้าผ่านทางเว็บไซต์", "เลือกซื้อสินค้าที่วางจำหน่ายในร้านค้า"], answer: "เปิดชมและสั่งซื้อสินค้าผ่านทางเว็บไซต์" },
+            { q: "ข้อใดคือแนวทางการดำเนินงานของผู้ขายสินค้าแบบพาณิชย์อิเล็กทรอนิกส์", options: ["หาพื้นที่ร้านค้าที่เหมาะสมสำหรับการซื้อขายสินค้า", "จ้างรถประชาสัมพันธ์เพื่อโฆษณาสินค้า", "สร้างหรือเช่าพื้นที่เว็บไซต์สำหรับนำเสนอสินค้าหรือบริการ", "ตกแต่งร้านค้าให้สวยงาม"], answer: "สร้างหรือเช่าพื้นที่เว็บไซต์สำหรับนำเสนอสินค้าหรือบริการ" },
+            { q: "ข้อใดไม่ใช่กฏขององค์การศึกษาวิทยาศาสตร์และวัฒนธรรมแห่งสหประชาชาติ (UNESCO) ที่ได้กำหนดเป้าหมายการเรียนรู้ของมนุษย์เอาไว้ 4 ประการ", options: ["Learn to Do", "Learn to Know", "Learn to Be", "Learn to Read"], answer: "Learn to Read" },
+            { q: "ในการตั้งค่าหน้ากระดาษเพื่อกำหนดระยะขอบบน ขอบล่าง กั้นซ้าย กั้นขวา จะต้องเลือกเมนูหรือคำสั่ง ในข้อใด", options: ["Margins", "Columns", "Breaks", "Size"], answer: "Margins" },
+            { q: "ข้อใดคืองานหรือหน้าที่ของระบบปฏิบัติการ", options: ["ดูแลการให้บริการเมื่อมีการร้องขอจากเว็บไคลเอนต์", "รองรับการใช้งานแบบกลุ่มให้มีการติดต่อสื่อสารข้อมูลระหว่างกัน", "ควบคุมการทำงานของคอมพิวเตอร์และอุปกรณ์ต่อพ่วง", "บริหารจัดการฐานข้อมูล"], answer: "ควบคุมการทำงานของคอมพิวเตอร์และอุปกรณ์ต่อพ่วง" },
+            { q: "ข้อใดไม่ใช่เป้าหมายของกรอบนโยบาย ICT2020", options: ["กำหนดแนวทางการพัฒนางานวิจัยของชาติ", "มุ่งพัฒนาประเทศไทยสู่ Smart Thailand", "ยกระดับขีดความสามารถในการแข่งขันของอุตสาหกรรม ICT", "กำหนดทิศทางการพัฒนา ICT ของไทยในอนาคต"], answer: "กำหนดแนวทางการพัฒนางานวิจัยของชาติ" },
+            { q: "ข้อใดไม่ใช่ลักษณะของ Software as a Service (SaaS)", options: ["ซอฟต์แวร์ที่ต้องลงทุนด้านฮาร์ดแวร์สูง", "ซอฟต์แวร์ที่มีความเกี่ยวข้องกับ Cloud computing", "ซอฟต์แวร์ที่อาศัยเทคโนโลยีการสื่อสารเป็นพื้นฐาน", "ซอฟต์แวร์ที่เสียค่าใช้จ่ายตามการใช้งานเป็นรายเดือนหรือรายปี"], answer: "ซอฟต์แวร์ที่ต้องลงทุนด้านฮาร์ดแวร์สูง" },
+            { q: "ไฟล์ที่ได้จากการบันทึกในโปรแกรม Microsoft Office Excel คือไฟล์นามสกุลใด", options: [".docx", ".pptx", ".xlsx", ".mdbx"], answer: ".xlsx" },
+            { q: "ข้อใดไม่ใช่ระบบปฏิบัติการคอมพิวเตอร์", options: ["Windows 10", "MS Office", "Mac OS", "Linux"], answer: "MS Office" },
+            { q: "ส่วนที่ทำหน้าที่ประมวลผลคือการคำนวณและการตัดสินใจในระบบคอมพิวเตอร์คือข้อใด", options: ["ระบบปฏิบัติการ", "จอสัมผัส", "โปรเซสเซอร์", "หน่วยความจำหลัก"], answer: "โปรเซสเซอร์" },
+            { q: "อินเตอร์เน็ตผ่านดาวเทียม นิยมใช้ในพื้นที่ประเภทใด", options: ["พื้นที่ห่างไกลจากเมืองและชุมสายโทรศัพท์", "พื้นที่ที่มีประชากรแออัด", "พื้นที่แห้งแล้ง", "พื้นที่ที่ต้องการอินเตอร์เน็ตความเร็วสูง"], answer: "พื้นที่ห่างไกลจากเมืองและชุมสายโทรศัพท์" },
+            { q: "ในกรณีที่ต้องการตัดคำเพื่อให้แสดงข้อมูลในเซลล์ที่ยาวเกินขอบเซลล์ต้องเลือกใช้เครื่องมือใด", options: ["Crop Text", "Wrap Text", "Alignment Text", "Orientation Text"], answer: "Wrap Text" },
+            { q: "คุณสมบัติของสารสนเทศที่ดี มีลักษณะที่สำคัญอย่างไร", options: ["มีความถูกต้อง ตรงต่อความต้องการ ชัดเจน และเป็นปัจจุบัน", "มีความถูกต้อง แม่นยำ และประมวลผลจากเครื่องคอมพิวเตอร์", "มีความถูกต้อง ยืดหยุ่นได้ดี ทันต่อเหตุการณ์ และสร้างโดยผู้เชี่ยวชาญ", "มีความคุ้มค่า ช่วยรักษาทรัพยากร ใช้บุคลากรในการประมวลผลน้อย"], answer: "มีความถูกต้อง ตรงต่อความต้องการ ชัดเจน และเป็นปัจจุบัน" },
+            { q: "ปุ่มคำสั่งและเครื่องมือต่างๆ ในโปรแกรม Microsoft Office PowerPoint เก็บอยู่ที่แถบเครื่องมือใด", options: ["Office Button", "Title bar", "Customize Quick Access Toolbars", "Ribbon"], answer: "Ribbon" },
+            { q: "ในการพิมพ์สมการทางคณิตศาสตร์ในเอกสาร จะต้องเลือกเมนูหรือคำสั่ง ในข้อใด", options: ["Equation", "Advanced Symbol", "Text Box", "Word Art"], answer: "Equation" },
+            { q: "ข้อใดเป็นการเข้าถึงข้อมูลสารสนเทศอย่างมีจริยธรรม", options: ["ธวัชชัยฉีกหนังสือพิมพ์ในห้องสมุด", "มาริโอ้อ้างอิงที่มาของหนังสือทุกครั้งที่นำมาอ้างอิง", "เจนนี่ไม่ส่งเสียงดังในห้องสมุด", "อนงค์แอบหยิบหนังสือพิมพ์ออกมาอ่านนอกห้องสมุด"], answer: "มาริโอ้อ้างอิงที่มาของหนังสือทุกครั้งที่นำมาอ้างอิง" },
+            { q: "ข้อใดต่อไปนี้เกี่ยวข้องกับหน่วยรับข้อมูล (Input Unit)", options: ["คีย์บอร์ด", "เครื่องพริ้นเตอร์", "ฮาร์ดดิสก์", "ซีพียู"], answer: "คีย์บอร์ด" },
+            { q: "แรม (RAM) คือหน่วยความจำแบบไหน", options: ["หน่วยความจำถาวร", "ผิดทุกข้อ", "หน่วยความจำแบบไม่ลบเลือน", "หน่วยความจำสำรอง"], answer: "ผิดทุกข้อ" },
+            { q: "ข้อใดไม่ใช่องค์ประกอบของการรู้สารสนเทศ", options: ["ความสามารถในการใช้สารสนเทศ", "ความสามารถในการประเมินสารสนเทศ", "ความสามารถในการเข้าถึงสารสนเทศ", "ความสามารถในการจัดเรียงสารสนเทศ"], answer: "ความสามารถในการจัดเรียงสารสนเทศ" },
+            { q: "เซลล์ปัจจุบันที่กำลังทำงานอยู่เรียกว่าอะไร", options: ["Name box", "Active cell", "Formula bar", "Worksheet"], answer: "Active cell" },
+            { q: "ข้อใดหมายถึง เทคโนโลยีที่นำสิ่งมีชีวิตหรือผลผลิตจากสิ่งมีชีวิตมาประยุกต์ใช้ให้เกิดประโยชน์", options: ["เทคโนโลยีชีวภาพ", "เทคโนโลยีสารสนเทศและการสื่อสาร", "นาโนเทคโนโลยี", "เทคโนโลยีการเกษตร"], answer: "เทคโนโลยีชีวภาพ" },
+            { q: "ส่วนประกอบใดของระบบคอมพิวเตอร์ที่จัดเก็บข้อมูลและโปรแกรมขณะยังไม่ได้ใช้งาน", options: ["หน่วยความจำหลัก", "อุปกรณ์ส่งข้อมูล", "หน่วยประมวลผลกลาง", "หน่วยความจำสำรอง"], answer: "หน่วยความจำสำรอง" },
+            { q: "กลุ่มใดต่อไปนี้คือกลุ่มบุคลากรผู้ใช้งานคอมพิวเตอร์", options: ["นักเขียนโปรแกรม", "ถูกทุกข้อ", "ช่างเทคนิคคอมพิวเตอร์", "ผู้บริหาร"], answer: "ถูกทุกข้อ" },
+            { q: "ข้อใดต่อไปนี้ไม่เป็นโดเมนสากล", options: [".edu", ".th", ".net", ".com"], answer: ".th" },
+            { q: "ข้อใดคือการประยุกต์ใช้เทคโนโลยีสารสนเทศกับการศึกษา", options: ["Office Automation", "CAD/CAM", "E-Commerce", "CAI"], answer: "CAI" },
+            { q: "ในการพิมพ์เอกสารเพื่อ ทำแผนภูมิในการแสดงผลข้อมูล จะต้องเลือกเมนูหรือคำสั่ง ในข้อใด", options: ["Chart", "Shapes", "Smart Art", "Pictures"], answer: "Chart" },
+            { q: "แผ่นงานในโปรแกรม Microsoft Office Powerpoint เรียกว่าอะไร", options: ["Page", "Slide", "Sheet", "Works"], answer: "Slide" },
+            { q: "ข้อใดคือส่วนสำคัญที่สนับสนุนให้เกิด การเรียนแบบระยะไกล (distance learning)", options: ["ผู้สอน", "เทคโนโลยีการสื่อสาร", "คอมพิวเตอร์", "นาโนเทคโนโลยี"], answer: "เทคโนโลยีการสื่อสาร" },
+            { q: "ในกรณีที่ต้องการเปลี่ยนภาพในสไลด์ทั้งหมดต้องคลิกเลือกที่กลุ่มเครื่องมือใดในแท็บ Design", options: ["Customize", "Themes", "Transition", "Variants"], answer: "Themes" },
+            { q: "ข้อใดไม่ใช่เทคโนโลยีด้านความปลอดภัยในระบบของเครื่องแม่ข่ายขององค์กร หากธุรกิจมีเครื่องแม่ข่ายที่ต้องบริหารจัดการ", options: ["การใช้ไฟร์วอลล์", "การเข้ารหัสข้อมูล", "การใช้ลายมือชื่อดิจิทัล", "การใช้ซอฟต์แวร์กำจัดไวรัส"], answer: "การใช้ลายมือชื่อดิจิทัล" },
+            { q: "ข้อใดต่อไปนี้ คือ โปรแกรมทางเครือข่ายคอมพิวเตอร์ ที่ถูกสร้างขึ้นมาเพื่อวัตถุประสงค์ในการเรียกค่าไถ่จากผู้ที่เป็นเจ้าของสารสนเทศที่ถูกเข้ารหัสข้อมูลเอาไว้", options: ["Backdoor", "Virus", "Worm", "Ransomware"], answer: "Ransomware" },
+            { q: "ข้อใดต่อไปนี้ คือ ภัยคุกคามที่ทำการส่ง E-Mail ไปยังผู้รับจำนวนมาก เพื่อวัตถุประสงค์ในการโฆษณาสินค้าหรือบริการ", options: ["Trojan Horse", "Malware", "Phishing", "Spam"], answer: "Spam" },
+            { q: "ช่อง A9 หมายความว่าอย่างไร", options: ["ช่องสำหรับวางข้อมูลในแถวที่ 9A คอลัมน์ที่ A9", "ช่องสำหรับวางข้อมูลในแถวที่ 9 คอลัมน์ที่ A", "ช่องสำหรับวางข้อมูลในแถวที่ A9 คอลัมน์ที่ 9A", "ช่องสำหรับวางข้อมูลในแถวที่ A คอลัมน์ที่ 9"], answer: "ช่องสำหรับวางข้อมูลในแถวที่ 9 คอลัมน์ที่ A" },
+            { q: "บทความหนึ่งเขียนโดยผู้เชี่ยวชาญในสาขานั้นๆ มีบรรณานุกรมอ้างอิงท้ายบท บทความดังกล่าวตีพิมพ์อยู่ในสิ่งพิมพ์ใดมากสุด", options: ["สิ่งพิมพ์รัฐบาล", "นิตยสาร", "วารสารทั่วไป", "วารสารวิชาการ"], answer: "วารสารวิชาการ" },
+            { q: "ข้อใดเรียงลำดับขั้นจากระดับต่ำไปสูงของการประยุกต์ใช้เทคโนโลยีสารสนเทศกับองค์ความรู้ได้ถูกต้อง", options: ["ข้อมูล → สารสนเทศ → ความรู้ → ปัญญา", "ความรู้ → ข้อมูล → ปัญญา → สารสนเทศ", "ข้อมูล → ความรู้ → สารสนเทศ → ปัญญา", "ข้อมูล → สารสนเทศ → ปัญญา → ความรู้"], answer: "ข้อมูล → สารสนเทศ → ความรู้ → ปัญญา" },
+            { q: "หากนักศึกษาได้รับมอบหมายจากอาจารย์ผู้สอนให้ทำรายงานเรื่อง “เศรษฐกิจพอเพียง” นักศึกษาจะเข้าไปในห้องสมุด เพื่อทำตามข้อใดก่อนเป็นลำดับแรก", options: ["สืบค้นจากอินเตอร์เน็ต", "สอบถามบรรณารักษ์", "ค้นหาเนื้อเรื่องที่จะทำจากหนังสือบนชั้น", "สืบค้นเครื่องมือช่วยค้นที่มีในห้องสมุด"], answer: "สืบค้นเครื่องมือช่วยค้นที่มีในห้องสมุด" },
+            { q: "ในการพิมพ์เอกสารเพื่อ ทำแผนผังขององค์กร (Organization Chart) จะต้องเลือกเมนูหรือคำสั่ง ในข้อใด", options: ["Pictures", "Shapes", "Smart Art", "Chart"], answer: "Smart Art" },
+            { q: "หากนักศึกษาต้องการทำรายงานเรื่อง \"พฤติกรรมการแสวงหาสารสนเทศของนักศึกษามหาวิทยาลัยราชภัฏภูเก็ต\" นักศึกษาคิดว่าแนวความคิดหลัก หรือคำสำคัญเพื่อใช้ในการสืบค้นสารสนเทศดังกล่าวคือข้อใดที่ใกล้เคียงมากสุด", options: ["ถูกทุกข้อ", "พฤติกรรมของนิสิต", "พฤติกรรมการแสวงหาสารสนเทศ", "นักศึกษามหาวิทยาลัยภัฏภูเก็ต"], answer: "พฤติกรรมการแสวงหาสารสนเทศ" },
+            { q: "การย่อหน้า ในเอกสาร Microsoft Word 2010 นักศึกษากดปุ่มใดบน Keyboard", options: ["Tab", "Insert", "Home", "Shift"], answer: "Tab" },
+            { q: "ในการคัดลอกข้อมูลในโปรแกรม Microsoft Office Excel กรณีที่ต้องการคัดลอกสูตรมาด้วยจะต้องเลือกรูปแบบการวางแบบใด", options: ["วางภาพ", "วางปกติ", "วางแบบเชื่อมโยง", "วางค่า"], answer: "วางปกติ" },
+            { q: "ข้อใดคือส่วนประกอบของฮาร์ดแวร์คอมพิวเตอร์ทั้งหมด", options: ["ฮาร์ดแวร์ ซอฟต์แวร์ พีเพิลแวร์ ข้อมูล และขั้นตอนการทำงาน", "การ์ดเน็ตเวิร์ก สายสัญญาณ ระบบปฏิบัติการเครือข่าย", "หน่วยนำเข้าข้อมูล หน่วยประมวลผล หน่วยแสดงผล หน่วยความจำหลัก หน่วยเก็บข้อมูล", "อุปกรณ์นำเข้า อุปกรณ์แสดงผล และอุปกรณ์ติตสื่อสาร"], answer: "หน่วยนำเข้าข้อมูล หน่วยประมวลผล หน่วยแสดงผล หน่วยความจำหลัก หน่วยเก็บข้อมูล" }
+        ];
+
+        let quizData = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const reviewScreen = document.getElementById('review-screen');
+        const confirmModal = document.getElementById('confirm-modal');
+
+        document.getElementById('total-questions-badge').textContent = RAW_QUESTIONS.length;
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz() {
+            const shouldShuffleQuestions = document.getElementById('shuffle-questions-toggle').checked;
+            const shouldShuffleOptions = document.getElementById('shuffle-options-toggle').checked;
+
+            let prepared = RAW_QUESTIONS.map(item => {
+                let opts = [...item.options];
+                const hasAllChoice = opts.some(o => o.includes("ถูกทุกข้อ") || o.includes("ผิดทุกข้อ"));
+                if (shouldShuffleOptions && !hasAllChoice) {
+                    opts = shuffleArray(opts);
+                }
+                return { q: item.q, options: opts, answer: item.answer };
+            });
+
+            if (shouldShuffleQuestions) {
+                prepared = shuffleArray(prepared);
+            }
+
+            quizData = prepared;
+            currentIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            reviewScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            document.getElementById('total-q-num').textContent = quizData.length;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const item = quizData[currentIndex];
+            const selectedAnswer = userAnswers[currentIndex];
+            const isAnswered = selectedAnswer !== null;
+
+            document.getElementById('current-q-num').textContent = currentIndex + 1;
+            const progressPercent = ((currentIndex + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            updateLiveScore();
+
+            const qText = document.getElementById('question-text');
+            qText.textContent = `${currentIndex + 1}. ${item.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const thaiLetters = ['ก', 'ข', 'ค', 'ง'];
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+
+                let classes = "option-btn w-full text-left p-4 rounded-2xl border-2 flex items-center gap-3.5 text-sm sm:text-base font-medium ";
+
+                if (!isAnswered) {
+                    classes += "border-slate-200 bg-white text-slate-700 cursor-pointer";
+                } else {
+                    btn.disabled = true;
+                    const isThisCorrect = opt === item.answer;
+                    const isThisSelected = opt === selectedAnswer;
+
+                    if (isThisCorrect) {
+                        classes += "border-emerald-500 bg-emerald-50 text-emerald-900 cursor-default";
+                    } else if (isThisSelected && !isThisCorrect) {
+                        classes += "border-rose-500 bg-rose-50 text-rose-900 cursor-default";
+                    } else {
+                        classes += "border-slate-100 bg-slate-50 text-slate-400 opacity-75 cursor-default";
+                    }
+                }
+
+                btn.className = classes;
+
+                let badgeClasses = "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 font-heading font-semibold text-sm ";
+                if (!isAnswered) {
+                    badgeClasses += "bg-slate-100 text-slate-600";
+                } else if (opt === item.answer) {
+                    badgeClasses += "bg-emerald-500 text-white";
+                } else if (opt === selectedAnswer && opt !== item.answer) {
+                    badgeClasses += "bg-rose-500 text-white";
+                } else {
+                    badgeClasses += "bg-slate-200/70 text-slate-400";
+                }
+
+                let statusIcon = '';
+                if (isAnswered) {
+                    if (opt === item.answer) {
+                        statusIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600 ml-auto shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>`;
+                    } else if (opt === selectedAnswer && opt !== item.answer) {
+                        statusIcon = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-600 ml-auto shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>`;
+                    }
+                }
+
+                btn.innerHTML = `
+                    <span class="${badgeClasses}">${thaiLetters[idx] || idx + 1}</span>
+                    <span class="leading-snug">${opt}</span>
+                    ${statusIcon}
+                `;
+
+                if (!isAnswered) {
+                    btn.onclick = () => selectAnswer(opt);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            const feedbackBanner = document.getElementById('feedback-banner');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackText = document.getElementById('feedback-text');
+
+            if (isAnswered) {
+                feedbackBanner.classList.remove('hidden');
+                if (selectedAnswer === item.answer) {
+                    feedbackBanner.className = "mt-5 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 text-sm sm:text-base font-medium flex items-start gap-3 fade-in";
+                    feedbackIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>`;
+                    feedbackText.textContent = "ถูกต้องครับ! เก่งมาก";
+                } else {
+                    feedbackBanner.className = "mt-5 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-800 text-sm sm:text-base font-medium flex items-start gap-3 fade-in";
+                    feedbackIcon.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>`;
+                    feedbackText.innerHTML = `ยังไม่ถูกต้องนะครับ — คำตอบที่ถูกคือ: <strong class="underline decoration-emerald-500 decoration-2 underline-offset-2">${item.answer}</strong>`;
+                }
+            } else {
+                feedbackBanner.classList.add('hidden');
+            }
+
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            const nextBtnText = document.getElementById('next-btn-text');
+            nextBtnText.textContent = (currentIndex === quizData.length - 1) ? "ดูสรุปผลคะแนน" : "ข้อถัดไป";
+        }
+
+        function selectAnswer(opt) {
+            userAnswers[currentIndex] = opt;
+            renderQuestion();
+        }
+
+        function updateLiveScore() {
+            let correct = 0;
+            let wrong = 0;
+            quizData.forEach((item, idx) => {
+                if (userAnswers[idx] !== null) {
+                    if (userAnswers[idx] === item.answer) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('score-correct').textContent = correct;
+            document.getElementById('score-wrong').textContent = wrong;
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function confirmFinishEarly() {
+            const unansweredCount = userAnswers.filter(a => a === null).length;
+            if (unansweredCount === 0) {
+                finishQuiz();
+                return;
+            }
+            document.getElementById('confirm-modal-desc').textContent =
+                `คุณยังไม่ได้ตอบอีก ${unansweredCount} ข้อ หากสรุปผลตอนนี้ข้อที่ยังไม่ตอบจะถือว่ายังไม่ได้คะแนน`;
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        }
+
+        function finishQuiz() {
+            closeConfirmModal();
+
+            let correct = 0;
+            let wrong = 0;
+            quizData.forEach((item, idx) => {
+                if (userAnswers[idx] === item.answer) correct++;
+                else if (userAnswers[idx] !== null) wrong++;
+            });
+
+            const total = quizData.length;
+            const percent = Math.round((correct / total) * 100);
+
+            document.getElementById('final-score').textContent = correct;
+            document.getElementById('final-total').textContent = total;
+            document.getElementById('final-percent').textContent = percent;
+            document.getElementById('final-wrong').textContent = wrong;
+            document.getElementById('review-count').textContent = wrong;
+
+            const emojiBox = document.getElementById('result-emoji-box');
+            const msgEl = document.getElementById('result-message');
+
+            if (percent >= 90) {
+                emojiBox.textContent = "🏆";
+                emojiBox.className = "w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-5 text-5xl shadow-inner bg-amber-50";
+                msgEl.textContent = "ยอดเยี่ยมระดับเทพ! แม่นยำทุกเนื้อหา พร้อมสอบแน่นอนครับ";
+            } else if (percent >= 75) {
+                emojiBox.textContent = "🎉";
+                emojiBox.className = "w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-5 text-5xl shadow-inner bg-emerald-50";
+                msgEl.textContent = "เก่งมากครับ! ทำคะแนนได้ดีมาก ทบทวนข้อที่พลาดอีกนิดก็เต็มแล้ว";
+            } else if (percent >= 50) {
+                emojiBox.textContent = "👍";
+                emojiBox.className = "w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-5 text-5xl shadow-inner bg-blue-50";
+                msgEl.textContent = "ผ่านเกณฑ์แล้วครับ! ลองกดดูข้อที่ตอบผิดเพื่อเพิ่มความมั่นใจอีกนิดนะครับ";
+            } else {
+                emojiBox.textContent = "💪";
+                emojiBox.className = "w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-5 text-5xl shadow-inner bg-rose-50";
+                msgEl.textContent = "ไม่เป็นไรครับ! กดทบทวนข้อที่ตอบผิด แล้วลองฝึกทำใหม่อีกครั้งนะครับ";
+            }
+
+            const reviewBtn = document.getElementById('review-wrong-btn');
+            if (wrong === 0) {
+                reviewBtn.disabled = true;
+                reviewBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                reviewBtn.disabled = false;
+                reviewBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            quizScreen.classList.add('hidden');
+            reviewScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+        }
+
+        function openReviewScreen() {
+            const list = document.getElementById('review-list');
+            list.innerHTML = '';
+
+            quizData.forEach((item, idx) => {
+                const userAns = userAnswers[idx];
+                if (userAns !== null && userAns !== item.answer) {
+                    const card = document.createElement('div');
+                    card.className = "bg-white border border-slate-200 rounded-2xl p-5 shadow-sm";
+                    card.innerHTML = `
+                        <p class="font-heading font-semibold text-slate-800 text-base mb-3 leading-snug">
+                            <span class="inline-block px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-xs mr-1.5">ข้อที่ ${idx + 1}</span>
+                            ${item.q}
+                        </p>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-start gap-2 p-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-100">
+                                <span class="font-heading font-semibold shrink-0">คำตอบของคุณ:</span>
+                                <span>${userAns}</span>
+                            </div>
+                            <div class="flex items-start gap-2 p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-100">
+                                <span class="font-heading font-semibold shrink-0">เฉลยที่ถูกต้อง:</span>
+                                <span class="font-medium">${item.answer}</span>
+                            </div>
+                        </div>
+                    `;
+                    list.appendChild(card);
+                }
+            });
+
+            resultScreen.classList.add('hidden');
+            reviewScreen.classList.remove('hidden');
+        }
+
+        function backToResult() {
+            reviewScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+        }
+
+        function restartQuiz() {
+            resultScreen.classList.add('hidden');
+            reviewScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
