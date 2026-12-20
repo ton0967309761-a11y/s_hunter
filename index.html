@@ -1332,12 +1332,12 @@
             document.getElementById('pageTitle').textContent = tab;
             const dash = document.getElementById('dashboardContent');
             const game = document.getElementById('myGameContent');
-            if (tab === 'Dashboard') {
-                dash.style.display = 'flex';
-                game.style.display = 'none';
-            } else {
+            if (tab === 'My Game') {
                 dash.style.display = 'none';
                 game.style.display = 'block';
+            } else {
+                dash.style.display = 'flex';
+                game.style.display = 'none';
             }
             closeSidebar();
         });
