@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TonCakkapat — Slate Claymorphism Dashboard</title>
+    <title>TonCakkapat — Slate Claymorphism Dashboard</title>`n    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
     <link rel="apple-touch-icon" href="assets/favicon.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1147,7 +1147,7 @@
         /* Dashboard Analytics Styles */
         .dash-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 14px;
         }
         .dash-card {
@@ -1251,7 +1251,7 @@
         }
         .dash-bottom-grid {
             display: grid;
-            grid-template-columns: 1.35fr 1fr 1fr;
+            grid-template-columns: 1.3fr 1fr 1fr;
             gap: 14px;
         }
         .dash-view-all {
@@ -1430,68 +1430,31 @@
                 </div>
             </section>
 
-            <!-- Dashboard Content -->
+                        <!-- Dashboard Content -->
             <div id="dashboardContent" style="display:flex;flex-direction:column;gap:16px;">
-                <!-- 4 KPI Cards: Games, Activities, Total Views, Favorites -->
                 <section class="dash-kpi-grid">
                     <article class="dash-card">
-                        <div class="dash-kpi-top">
-                            <div class="dash-kpi-icon">🎮</div>
-                            <div class="dash-kpi-label">Games</div>
-                        </div>
+                        <div class="dash-kpi-top"><div class="dash-kpi-icon">🎮</div><div class="dash-kpi-label">Games</div></div>
                         <div class="dash-kpi-bottom">
-                            <div>
-                                <div class="dash-kpi-val" id="kpiGames">0</div>
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
-                            </div>
-                            <div class="spark-bars"><span style="height:6px"></span><span style="height:10px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:25px"></span></div>
+                            <div><div class="dash-kpi-val" id="kpiGames">12</div><div class="dash-kpi-delta">↑ +1</div></div>
+                            <div style="width:88px;height:36px;"><canvas id="sparkGames"></canvas></div>
                         </div>
                     </article>
-
                     <article class="dash-card">
-                        <div class="dash-kpi-top">
-                            <div class="dash-kpi-icon">💡</div>
-                            <div class="dash-kpi-label">Activities</div>
-                        </div>
+                        <div class="dash-kpi-top"><div class="dash-kpi-icon">📅</div><div class="dash-kpi-label">Activities</div></div>
                         <div class="dash-kpi-bottom">
-                            <div>
-                                <div class="dash-kpi-val" id="kpiActivities">0</div>
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
-                            </div>
-                            <div class="spark-bars"><span style="height:6px"></span><span style="height:8px"></span><span style="height:10px"></span><span style="height:12px"></span><span style="height:14px"></span></div>
+                            <div><div class="dash-kpi-val" id="kpiActivities">8</div><div class="dash-kpi-delta">↑ +1</div></div>
+                            <div style="width:88px;height:36px;"><canvas id="sparkActivities"></canvas></div>
                         </div>
                     </article>
-
                     <article class="dash-card">
-                        <div class="dash-kpi-top">
-                            <div class="dash-kpi-icon">👁️</div>
-                            <div class="dash-kpi-label">Total Views</div>
-                        </div>
+                        <div class="dash-kpi-top"><div class="dash-kpi-icon">💙</div><div class="dash-kpi-label">Favorites</div></div>
                         <div class="dash-kpi-bottom">
-                            <div>
-                                <div class="dash-kpi-val" id="kpiTotalViews">0</div>
-                                <div class="dash-kpi-delta" id="kpiViewsSub" style="color:#94a3b8;">Live</div>
-                            </div>
-                            <div class="spark-bars"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:26px"></span></div>
-                        </div>
-                    </article>
-
-                    <article class="dash-card">
-                        <div class="dash-kpi-top">
-                            <div class="dash-kpi-icon">💙</div>
-                            <div class="dash-kpi-label">Favorites</div>
-                        </div>
-                        <div class="dash-kpi-bottom">
-                            <div>
-                                <div class="dash-kpi-val" id="kpiFavorites">0</div>
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
-                            </div>
-                            <div class="spark-bars"><span style="height:7px"></span><span style="height:11px"></span><span style="height:15px"></span><span style="height:20px"></span><span style="height:26px"></span></div>
+                            <div><div class="dash-kpi-val" id="kpiFavorites">1,450</div><div class="dash-kpi-delta">↑ +12.7%</div></div>
+                            <div style="width:88px;height:36px;"><canvas id="sparkFavorites"></canvas></div>
                         </div>
                     </article>
                 </section>
-
-                <!-- Overview Line Chart -->
                 <section class="dash-card">
                     <div class="dash-overview-head">
                         <div class="dash-title-row">📊 <span>Overview</span></div>
@@ -1502,33 +1465,8 @@
                             <button class="range-pill" type="button" data-range="1Y">1Y</button>
                         </div>
                     </div>
-                    <svg id="overviewSvg" viewBox="0 0 760 150" style="width:100%;height:150px;display:block;">
-                        <defs>
-                            <linearGradient id="ovGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
-                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <g stroke="rgba(148,163,184,0.14)" stroke-width="1">
-                            <line x1="40" y1="20" x2="740" y2="20"/>
-                            <line x1="40" y1="55" x2="740" y2="55"/>
-                            <line x1="40" y1="90" x2="740" y2="90"/>
-                            <line x1="40" y1="125" x2="740" y2="125"/>
-                        </g>
-                        <g id="ovYLabels" fill="#94a3b8" font-size="11" font-weight="600">
-                            <text x="6" y="24">15</text>
-                            <text x="12" y="59">10</text>
-                            <text x="16" y="94">5</text>
-                            <text x="24" y="129">0</text>
-                        </g>
-                        <path id="ovArea" d="M40,125 L740,125 L740,125 L40,125 Z" fill="url(#ovGrad)"/>
-                        <path id="ovLine" d="M40,125 L740,125" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
-                        <g id="ovDots" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"></g>
-                        <g id="ovXLabels" fill="#94a3b8" font-size="11" font-weight="600" text-anchor="middle"></g>
-                    </svg>
+                    <div style="position:relative;height:185px;width:100%;"><canvas id="overviewChart"></canvas></div>
                 </section>
-
-                <!-- Bottom 3 Cards: Top Content, Games Trend, Activities Trend -->
                 <section class="dash-bottom-grid">
                     <article class="dash-card">
                         <div class="dash-overview-head">
@@ -1538,46 +1476,24 @@
                                 <button class="range-pill" type="button" data-top="activities">Activities</button>
                             </div>
                         </div>
-                        <div id="topContentList">
-                            <div class="top-row">
-                                <div class="top-left"><span>👑</span><span class="top-rank">#1</span><span class="top-name">วิ่งทะยานไม่สิ้นสุด</span></div>
-                                <span class="top-views">0 views</span>
-                            </div>
-                            <div class="top-row">
-                                <div class="top-left"><span>🥈</span><span class="top-rank">#2</span><span class="top-name">—</span></div>
-                                <span class="top-views">0 views</span>
-                            </div>
-                            <div class="top-row">
-                                <div class="top-left"><span>🥉</span><span class="top-rank">#3</span><span class="top-name">—</span></div>
-                                <span class="top-views">0 views</span>
-                            </div>
-                        </div>
+                        <div id="topContentList"></div>
                     </article>
-
                     <article class="dash-card">
                         <div class="dash-overview-head">
                             <div class="dash-title-row">🎮 <span>Games Trend</span></div>
-                            <span class="range-pill active" style="cursor:default;">Live</span>
+                            <span style="padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">↑ +18.5%</span>
                         </div>
-                        <div class="dash-mini-bars" style="height:105px;margin-top:8px;">
-                            <span style="height:30%"></span><span style="height:42%"></span><span style="height:50%"></span><span style="height:60%"></span>
-                            <span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span><span style="height:98%"></span>
-                        </div>
+                        <div style="position:relative;height:135px;width:100%;"><canvas id="gamesTrendChart"></canvas></div>
                     </article>
-
                     <article class="dash-card">
                         <div class="dash-overview-head">
-                            <div class="dash-title-row">💡 <span>Activities Trend</span></div>
-                            <span class="range-pill" style="cursor:default;">Live</span>
+                            <div class="dash-title-row">📅 <span>Activities Trend</span></div>
+                            <span style="padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">↑ +12.7%</span>
                         </div>
-                        <div class="dash-mini-bars purple" style="height:105px;margin-top:8px;">
-                            <span style="height:22%"></span><span style="height:32%"></span><span style="height:44%"></span><span style="height:52%"></span>
-                            <span style="height:62%"></span><span style="height:72%"></span><span style="height:82%"></span><span style="height:92%"></span>
-                        </div>
+                        <div style="position:relative;height:135px;width:100%;"><canvas id="activitiesTrendChart"></canvas></div>
                     </article>
                 </section>
             </div>
-
             <!-- Empty Placeholder for Other Tabs -->
             <div id="emptyTabContent" style="display:none;min-height:420px;"></div>
 
@@ -1720,112 +1636,73 @@
             ).join('');
         }
 
-        document.getElementById('overviewRanges').addEventListener('click', (e) => {
-            const btn = e.target.closest('.range-pill');
-            if (!btn) return;
-            document.querySelectorAll('#overviewRanges .range-pill').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            loadOverviewChart(btn.dataset.range);
-        });
-
-        const topData = {
-            games: [
-                { icon: '👑', rank: '#1', name: 'วิ่งทะยานไม่สิ้นสุด', views: '0 views' },
-                { icon: '🥈', rank: '#2', name: '—', views: '0 views' },
-                { icon: '🥉', rank: '#3', name: '—', views: '0 views' }
-            ],
-            activities: [
-                { icon: '👑', rank: '#1', name: 'ยังไม่มีกิจกรรม', views: '0 views' },
-                { icon: '🥈', rank: '#2', name: '—', views: '0 views' },
-                { icon: '🥉', rank: '#3', name: '—', views: '0 views' }
-            ]
+                const DASH_DATA = {
+            overview: {
+                '7D':  { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values: [38, 62, 48, 76, 65, 82, 95] },
+                '30D': { labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4'], values: [45, 60, 74, 88] },
+                '90D': { labels: ['Month 1', 'Month 2', 'Month 3'], values: [40, 68, 91] },
+                '1Y':  { labels: ['Q1', 'Q2', 'Q3', 'Q4'], values: [35, 58, 77, 94] }
+            },
+            topContent: {
+                games: [
+                    { icon: '👑', rank: '#1', name: 'Most Popular', tag: 'Action / RPG' },
+                    { icon: '🥈', rank: '#2', name: 'Second Popular', tag: 'Multiplayer' },
+                    { icon: '🥉', rank: '#3', name: 'Third Popular', tag: 'Adventure' }
+                ],
+                activities: [
+                    { icon: '👑', rank: '#1', name: 'Coding Bootcamp', tag: 'Workshop' },
+                    { icon: '🥈', rank: '#2', name: 'ICT Quiz Challenge', tag: 'Quiz' },
+                    { icon: '🥉', rank: '#3', name: 'Weekend Jam', tag: 'Community' }
+                ]
+            },
+            trends: {
+                games: [24, 28, 36, 42, 48, 56, 64, 72, 86],
+                activities: [20, 26, 32, 35, 44, 50, 58, 66, 78]
+            }
         };
-
-        function renderTopContent(type) {
-            const rows = topData[type] || topData.games;
-            document.getElementById('topContentList').innerHTML = rows.map(r => `
-                <div class="top-row">
-                    <div class="top-left"><span>${r.icon}</span><span class="top-rank">${r.rank}</span><span class="top-name">${r.name}</span></div>
-                    <span class="top-views">${r.views}</span>
-                </div>
-            `).join('');
-        }
-
-        document.getElementById('topContentTabs').addEventListener('click', (e) => {
-            const btn = e.target.closest('.range-pill');
-            if (!btn) return;
-            document.querySelectorAll('#topContentTabs .range-pill').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderTopContent(btn.dataset.top);
-        });
-
-        async function hitCounter(key, increment = true) {
-            const localKey = 'tc_stat_' + key;
-            let val = parseInt(localStorage.getItem(localKey) || '0', 10) || 0;
-            try {
-                const url = increment
-                    ? `https://abacus.jasoncameron.dev/hit/toncakkapat/${key}`
-                    : `https://abacus.jasoncameron.dev/get/toncakkapat/${key}`;
-                const res = await fetch(url, { cache: 'no-store' });
-                if (res.ok) {
-                    const data = await res.json();
-                    if (typeof data.value === 'number') {
-                        localStorage.setItem(localKey, String(data.value));
-                        return data.value;
-                    }
-                }
-            } catch {
-                // Fallback to localStorage count
-            }
-            return val;
-        }
-
-        async function syncRealDashboardStats() {
-            const gameCount = document.querySelectorAll('#myGameContent .game-card-item').length;
-            const activityCount = document.querySelectorAll('#emptyTabContent .activity-card-item').length;
-            const favCount = parseInt(localStorage.getItem('tc_stat_favorites') || '0', 10) || 0;
-
-            document.getElementById('kpiGames').textContent = gameCount;
-            document.getElementById('kpiActivities').textContent = activityCount;
-            document.getElementById('kpiFavorites').textContent = favCount;
-
-            const isNewViewer = !localStorage.getItem('tc_counted_view');
-            if (isNewViewer) {
-                localStorage.setItem('tc_counted_view', '1');
-            }
-
-            const [totalViews, endlessPlays] = await Promise.all([
-                hitCounter('total_views', isNewViewer),
-                hitCounter('game_endless_views', false)
-            ]);
-
-            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
-            topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
-            renderTopContent('games');
-        }
-
-        document.querySelectorAll('#myGameContent .game-card-item').forEach(card => {
-            card.addEventListener('click', async () => {
-                const plays = await hitCounter('game_endless_views', true);
-                topData.games[0].views = `${plays.toLocaleString()} views`;
-                renderTopContent('games');
+        const chartInstances = { overview: null, gamesTrend: null, activitiesTrend: null };
+        function renderSpark(id, data, color) {
+            new Chart(document.getElementById(id).getContext('2d'), {
+                type: 'bar',
+                data: { labels: data.map((_, i) => i + 1), datasets: [{ data, backgroundColor: color, borderRadius: 3, barPercentage: 0.7 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } } }
             });
-        });
-
-        syncRealDashboardStats();
-        loadOverviewChart('7D');
-
-        setInterval(async () => {
-            const [totalViews, endlessPlays] = await Promise.all([
-                hitCounter('total_views', false),
-                hitCounter('game_endless_views', false)
-            ]);
-            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
-            topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
-            const activeTop = document.querySelector('#topContentTabs .range-pill.active');
-            renderTopContent(activeTop ? activeTop.dataset.top : 'games');
-        }, 60000);
-
+        }
+        function renderOverviewChart(range = '7D') {
+            if (chartInstances.overview) chartInstances.overview.destroy();
+            const s = DASH_DATA.overview[range] || DASH_DATA.overview['7D'];
+            const ctx = document.getElementById('overviewChart').getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 0, 185);
+            grad.addColorStop(0, 'rgba(56, 189, 248, 0.35)'); grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            chartInstances.overview = new Chart(ctx, {
+                type: 'line',
+                data: { labels: s.labels, datasets: [{ label: 'Engagement', data: s.values, borderColor: '#38bdf8', borderWidth: 3, backgroundColor: grad, fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: '#e0f2fe', pointBorderColor: '#38bdf8' }] },
+                options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', borderColor: 'rgba(56,189,248,0.4)', borderWidth: 1, callbacks: { label: c => `Score: ${c.parsed.y} / 100` } } }, scales: { x: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8', font: { size: 11 } } }, y: { min: 0, max: 100, ticks: { stepSize: 25, color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(148,163,184,0.12)' } } } }
+            });
+        }
+        function renderTopContent(type = 'games') {
+            const rows = DASH_DATA.topContent[type] || DASH_DATA.topContent.games;
+            document.getElementById('topContentList').innerHTML = rows.map(r => `<div class="top-row"><div class="top-left"><span>${r.icon}</span><span class="top-rank">${r.rank}</span><span class="top-name">${r.name}</span></div><span style="font-size:0.74rem;font-weight:700;color:#93c5fd;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);">${r.tag}</span></div>`).join('');
+        }
+        function renderTrendBar(id, key, values, topColor, bottomColor) {
+            if (chartInstances[key]) chartInstances[key].destroy();
+            const ctx = document.getElementById(id).getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 0, 135);
+            grad.addColorStop(0, topColor); grad.addColorStop(1, bottomColor);
+            chartInstances[key] = new Chart(ctx, {
+                type: 'bar',
+                data: { labels: values.map((_, i) => `D${i + 1}`), datasets: [{ label: 'Trend', data: values, backgroundColor: grad, borderRadius: 5, barPercentage: 0.65 }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false, beginAtZero: true } } }
+            });
+        }
+        document.getElementById('overviewRanges').addEventListener('click', e => { const b = e.target.closest('.range-pill'); if (!b) return; document.querySelectorAll('#overviewRanges .range-pill').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderOverviewChart(b.dataset.range); });
+        document.getElementById('topContentTabs').addEventListener('click', e => { const b = e.target.closest('.range-pill'); if (!b) return; document.querySelectorAll('#topContentTabs .range-pill').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderTopContent(b.dataset.top); });
+        renderSpark('sparkGames', [4,6,5,8,9,11,12], 'rgba(56,189,248,0.55)');
+        renderSpark('sparkActivities', [3,4,5,5,6,7,8], 'rgba(167,139,250,0.55)');
+        renderSpark('sparkFavorites', [920,1010,1100,1180,1270,1360,1450], 'rgba(96,165,250,0.55)');
+        renderOverviewChart('7D'); renderTopContent('games');
+        renderTrendBar('gamesTrendChart', 'gamesTrend', DASH_DATA.trends.games, '#38bdf8', '#1e3a8a');
+        renderTrendBar('activitiesTrendChart', 'activitiesTrend', DASH_DATA.trends.activities, '#a78bfa', '#4c1d95');
         const sosModal = document.getElementById('sosModal');
         const sosCodeInput = document.getElementById('sosCodeInput');
         const sosError = document.getElementById('sosError');
@@ -2093,3 +1970,4 @@
     </script>
 </body>
 </html>
+
