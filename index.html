@@ -1436,21 +1436,21 @@
                     <article class="dash-card">
                         <div class="dash-kpi-top"><div class="dash-kpi-icon">🎮</div><div class="dash-kpi-label">Games</div></div>
                         <div class="dash-kpi-bottom">
-                            <div><div class="dash-kpi-val" id="kpiGames">12</div><div class="dash-kpi-delta">↑ +1</div></div>
+                            <div><div class="dash-kpi-val" id="kpiGames">1</div><div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div></div>
                             <div style="width:88px;height:36px;"><canvas id="sparkGames"></canvas></div>
                         </div>
                     </article>
                     <article class="dash-card">
                         <div class="dash-kpi-top"><div class="dash-kpi-icon">📅</div><div class="dash-kpi-label">Activities</div></div>
                         <div class="dash-kpi-bottom">
-                            <div><div class="dash-kpi-val" id="kpiActivities">8</div><div class="dash-kpi-delta">↑ +1</div></div>
+                            <div><div class="dash-kpi-val" id="kpiActivities">0</div><div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div></div>
                             <div style="width:88px;height:36px;"><canvas id="sparkActivities"></canvas></div>
                         </div>
                     </article>
                     <article class="dash-card">
                         <div class="dash-kpi-top"><div class="dash-kpi-icon">💙</div><div class="dash-kpi-label">Favorites</div></div>
                         <div class="dash-kpi-bottom">
-                            <div><div class="dash-kpi-val" id="kpiFavorites">1,450</div><div class="dash-kpi-delta">↑ +12.7%</div></div>
+                            <div><div class="dash-kpi-val" id="kpiFavorites">0</div><div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div></div>
                             <div style="width:88px;height:36px;"><canvas id="sparkFavorites"></canvas></div>
                         </div>
                     </article>
@@ -1481,14 +1481,14 @@
                     <article class="dash-card">
                         <div class="dash-overview-head">
                             <div class="dash-title-row">🎮 <span>Games Trend</span></div>
-                            <span style="padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">↑ +18.5%</span>
+                            <span style="padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(56,189,248,0.14);color:#7dd3fc;border:1px solid rgba(56,189,248,0.3);">1 Game</span>
                         </div>
                         <div style="position:relative;height:135px;width:100%;"><canvas id="gamesTrendChart"></canvas></div>
                     </article>
                     <article class="dash-card">
                         <div class="dash-overview-head">
                             <div class="dash-title-row">📅 <span>Activities Trend</span></div>
-                            <span style="padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(16,185,129,0.16);color:#34d399;border:1px solid rgba(16,185,129,0.35);">↑ +12.7%</span>
+                            <span style="padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:rgba(148,163,184,0.14);color:#94a3b8;border:1px solid rgba(148,163,184,0.28);">0 Activity</span>
                         </div>
                         <div style="position:relative;height:135px;width:100%;"><canvas id="activitiesTrendChart"></canvas></div>
                     </article>
@@ -1645,19 +1645,19 @@
             },
             topContent: {
                 games: [
-                    { icon: '👑', rank: '#1', name: 'Most Popular', tag: 'Action / RPG' },
-                    { icon: '🥈', rank: '#2', name: 'Second Popular', tag: 'Multiplayer' },
-                    { icon: '🥉', rank: '#3', name: 'Third Popular', tag: 'Adventure' }
+                    { icon: '👑', rank: '#1', name: 'วิ่งทะยานไม่สิ้นสุด', tag: 'Endless Runner' },
+                    { icon: '🥈', rank: '#2', name: '—', tag: '—' },
+                    { icon: '🥉', rank: '#3', name: '—', tag: '—' }
                 ],
                 activities: [
-                    { icon: '👑', rank: '#1', name: 'Coding Bootcamp', tag: 'Workshop' },
-                    { icon: '🥈', rank: '#2', name: 'ICT Quiz Challenge', tag: 'Quiz' },
-                    { icon: '🥉', rank: '#3', name: 'Weekend Jam', tag: 'Community' }
+                    { icon: '👑', rank: '#1', name: 'ยังไม่มีกิจกรรม', tag: '—' },
+                    { icon: '🥈', rank: '#2', name: '—', tag: '—' },
+                    { icon: '🥉', rank: '#3', name: '—', tag: '—' }
                 ]
             },
             trends: {
-                games: [24, 28, 36, 42, 48, 56, 64, 72, 86],
-                activities: [20, 26, 32, 35, 44, 50, 58, 66, 78]
+                games: [0, 0, 0, 0, 0, 0, 0, 0, 1],
+                activities: [0, 0, 0, 0, 0, 0, 0, 0, 0]
             }
         };
         const chartInstances = { overview: null, gamesTrend: null, activitiesTrend: null };
@@ -1697,9 +1697,15 @@
         }
         document.getElementById('overviewRanges').addEventListener('click', e => { const b = e.target.closest('.range-pill'); if (!b) return; document.querySelectorAll('#overviewRanges .range-pill').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderOverviewChart(b.dataset.range); });
         document.getElementById('topContentTabs').addEventListener('click', e => { const b = e.target.closest('.range-pill'); if (!b) return; document.querySelectorAll('#topContentTabs .range-pill').forEach(x => x.classList.remove('active')); b.classList.add('active'); renderTopContent(b.dataset.top); });
-        renderSpark('sparkGames', [4,6,5,8,9,11,12], 'rgba(56,189,248,0.55)');
-        renderSpark('sparkActivities', [3,4,5,5,6,7,8], 'rgba(167,139,250,0.55)');
-        renderSpark('sparkFavorites', [920,1010,1100,1180,1270,1360,1450], 'rgba(96,165,250,0.55)');
+        const realGames = document.querySelectorAll('#myGameContent .game-card-item').length;
+        const realActs = document.querySelectorAll('#emptyTabContent .activity-card-item').length;
+        const realFavs = parseInt(localStorage.getItem('tc_stat_favorites') || '0', 10) || 0;
+        document.getElementById('kpiGames').textContent = realGames;
+        document.getElementById('kpiActivities').textContent = realActs;
+        document.getElementById('kpiFavorites').textContent = realFavs;
+        renderSpark('sparkGames', [0,0,0,0,0,0,realGames], 'rgba(56,189,248,0.55)');
+        renderSpark('sparkActivities', [0,0,0,0,0,0,realActs], 'rgba(167,139,250,0.55)');
+        renderSpark('sparkFavorites', [0,0,0,0,0,0,realFavs], 'rgba(96,165,250,0.55)');
         renderOverviewChart('7D'); renderTopContent('games');
         renderTrendBar('gamesTrendChart', 'gamesTrend', DASH_DATA.trends.games, '#38bdf8', '#1e3a8a');
         renderTrendBar('activitiesTrendChart', 'activitiesTrend', DASH_DATA.trends.activities, '#a78bfa', '#4c1d95');
