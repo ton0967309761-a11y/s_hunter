@@ -1147,7 +1147,7 @@
         /* Dashboard Analytics Styles */
         .dash-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
         }
         .dash-card {
@@ -1251,7 +1251,7 @@
         }
         .dash-bottom-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr 1.35fr;
+            grid-template-columns: 1.35fr 1fr 1fr;
             gap: 14px;
         }
         .dash-view-all {
@@ -1432,22 +1432,8 @@
 
             <!-- Dashboard Content -->
             <div id="dashboardContent" style="display:flex;flex-direction:column;gap:16px;">
-                <!-- 5 KPI Cards -->
+                <!-- 4 KPI Cards: Games, Activities, Total Views, Favorites -->
                 <section class="dash-kpi-grid">
-                    <article class="dash-card">
-                        <div class="dash-kpi-top">
-                            <div class="dash-kpi-icon">👁️</div>
-                            <div class="dash-kpi-label">Total Views</div>
-                        </div>
-                        <div class="dash-kpi-bottom">
-                            <div>
-                                <div class="dash-kpi-val" id="kpiTotalViews">0</div>
-                                <div class="dash-kpi-delta" id="kpiViewsSub" style="color:#94a3b8;">Live</div>
-                            </div>
-                            <div class="spark-bars"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:26px"></span></div>
-                        </div>
-                    </article>
-
                     <article class="dash-card">
                         <div class="dash-kpi-top">
                             <div class="dash-kpi-icon">🎮</div>
@@ -1478,15 +1464,15 @@
 
                     <article class="dash-card">
                         <div class="dash-kpi-top">
-                            <div class="dash-kpi-icon">👥</div>
-                            <div class="dash-kpi-label">Players</div>
+                            <div class="dash-kpi-icon">👁️</div>
+                            <div class="dash-kpi-label">Total Views</div>
                         </div>
                         <div class="dash-kpi-bottom">
                             <div>
-                                <div class="dash-kpi-val" id="kpiPlayers">0</div>
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">Live</div>
+                                <div class="dash-kpi-val" id="kpiTotalViews">0</div>
+                                <div class="dash-kpi-delta" id="kpiViewsSub" style="color:#94a3b8;">Live</div>
                             </div>
-                            <div class="spark-bars"><span style="height:9px"></span><span style="height:13px"></span><span style="height:18px"></span><span style="height:22px"></span><span style="height:27px"></span></div>
+                            <div class="spark-bars"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:26px"></span></div>
                         </div>
                     </article>
 
@@ -1542,50 +1528,8 @@
                     </svg>
                 </section>
 
-                <!-- Bottom 3 Cards: Games, Activities, Top Content -->
+                <!-- Bottom 3 Cards: Top Content, Games Trend, Activities Trend -->
                 <section class="dash-bottom-grid">
-                    <article class="dash-card">
-                        <div class="dash-overview-head">
-                            <div class="dash-title-row">🎮 <span>Games</span></div>
-                            <button class="dash-view-all" type="button" onclick="switchTab('My Game')">View All →</button>
-                        </div>
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                            <div>
-                                <div class="dash-big-num" id="cardTotalGames">0</div>
-                                <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Total Games</div>
-                            </div>
-                            <div style="text-align:right;">
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
-                                <div style="font-size:0.74rem;color:#94a3b8;">in My Game</div>
-                            </div>
-                        </div>
-                        <div class="dash-mini-bars">
-                            <span style="height:25%"></span><span style="height:35%"></span><span style="height:45%"></span><span style="height:55%"></span>
-                            <span style="height:68%"></span><span style="height:75%"></span><span style="height:85%"></span><span style="height:95%"></span>
-                        </div>
-                    </article>
-
-                    <article class="dash-card">
-                        <div class="dash-overview-head">
-                            <div class="dash-title-row">🏆 <span>Activities</span></div>
-                            <button class="dash-view-all" type="button" onclick="switchTab('Activity')">View All →</button>
-                        </div>
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                            <div>
-                                <div class="dash-big-num purple" id="cardTotalActivities">0</div>
-                                <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Total Activities</div>
-                            </div>
-                            <div style="text-align:right;">
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
-                                <div style="font-size:0.74rem;color:#94a3b8;">in Activity</div>
-                            </div>
-                        </div>
-                        <div class="dash-mini-bars purple">
-                            <span style="height:20%"></span><span style="height:30%"></span><span style="height:42%"></span><span style="height:52%"></span>
-                            <span style="height:60%"></span><span style="height:72%"></span><span style="height:82%"></span><span style="height:92%"></span>
-                        </div>
-                    </article>
-
                     <article class="dash-card">
                         <div class="dash-overview-head">
                             <div class="dash-title-row">⭐ <span>Top Content</span></div>
@@ -1597,7 +1541,7 @@
                         <div id="topContentList">
                             <div class="top-row">
                                 <div class="top-left"><span>👑</span><span class="top-rank">#1</span><span class="top-name">วิ่งทะยานไม่สิ้นสุด</span></div>
-                                <span class="top-views">12.5K views</span>
+                                <span class="top-views">0 views</span>
                             </div>
                             <div class="top-row">
                                 <div class="top-left"><span>🥈</span><span class="top-rank">#2</span><span class="top-name">—</span></div>
@@ -1607,6 +1551,28 @@
                                 <div class="top-left"><span>🥉</span><span class="top-rank">#3</span><span class="top-name">—</span></div>
                                 <span class="top-views">0 views</span>
                             </div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-overview-head">
+                            <div class="dash-title-row">🎮 <span>Games Trend</span></div>
+                            <span class="range-pill active" style="cursor:default;">Live</span>
+                        </div>
+                        <div class="dash-mini-bars" style="height:105px;margin-top:8px;">
+                            <span style="height:30%"></span><span style="height:42%"></span><span style="height:50%"></span><span style="height:60%"></span>
+                            <span style="height:70%"></span><span style="height:78%"></span><span style="height:88%"></span><span style="height:98%"></span>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-overview-head">
+                            <div class="dash-title-row">💡 <span>Activities Trend</span></div>
+                            <span class="range-pill" style="cursor:default;">Live</span>
+                        </div>
+                        <div class="dash-mini-bars purple" style="height:105px;margin-top:8px;">
+                            <span style="height:22%"></span><span style="height:32%"></span><span style="height:44%"></span><span style="height:52%"></span>
+                            <span style="height:62%"></span><span style="height:72%"></span><span style="height:82%"></span><span style="height:92%"></span>
                         </div>
                     </article>
                 </section>
@@ -1820,9 +1786,7 @@
             const favCount = parseInt(localStorage.getItem('tc_stat_favorites') || '0', 10) || 0;
 
             document.getElementById('kpiGames').textContent = gameCount;
-            document.getElementById('cardTotalGames').textContent = gameCount;
             document.getElementById('kpiActivities').textContent = activityCount;
-            document.getElementById('cardTotalActivities').textContent = activityCount;
             document.getElementById('kpiFavorites').textContent = favCount;
 
             const isNewViewer = !localStorage.getItem('tc_counted_view');
@@ -1830,29 +1794,19 @@
                 localStorage.setItem('tc_counted_view', '1');
             }
 
-            const [totalViews, players, endlessPlays] = await Promise.all([
+            const [totalViews, endlessPlays] = await Promise.all([
                 hitCounter('total_views', isNewViewer),
-                hitCounter('players_total', false),
                 hitCounter('game_endless_views', false)
             ]);
 
             document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
-            document.getElementById('kpiPlayers').textContent = players.toLocaleString();
             topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
             renderTopContent('games');
         }
 
         document.querySelectorAll('#myGameContent .game-card-item').forEach(card => {
             card.addEventListener('click', async () => {
-                const isNewPlayer = !localStorage.getItem('tc_counted_player');
-                if (isNewPlayer) {
-                    localStorage.setItem('tc_counted_player', '1');
-                }
-                const [players, plays] = await Promise.all([
-                    hitCounter('players_total', isNewPlayer),
-                    hitCounter('game_endless_views', true)
-                ]);
-                document.getElementById('kpiPlayers').textContent = players.toLocaleString();
+                const plays = await hitCounter('game_endless_views', true);
                 topData.games[0].views = `${plays.toLocaleString()} views`;
                 renderTopContent('games');
             });
@@ -1862,13 +1816,11 @@
         loadOverviewChart('7D');
 
         setInterval(async () => {
-            const [totalViews, players, endlessPlays] = await Promise.all([
+            const [totalViews, endlessPlays] = await Promise.all([
                 hitCounter('total_views', false),
-                hitCounter('players_total', false),
                 hitCounter('game_endless_views', false)
             ]);
             document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
-            document.getElementById('kpiPlayers').textContent = players.toLocaleString();
             topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
             const activeTop = document.querySelector('#topContentTabs .range-pill.active');
             renderTopContent(activeTop ? activeTop.dataset.top : 'games');
