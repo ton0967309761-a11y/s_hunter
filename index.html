@@ -1147,7 +1147,7 @@
         /* Dashboard Analytics Styles */
         .dash-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 14px;
         }
         .dash-card {
@@ -1301,16 +1301,7 @@
         .top-left { display: flex; align-items: center; gap: 10px; }
         .top-rank { font-weight: 800; color: #94a3b8; width: 22px; }
         .top-name { font-weight: 700; color: #f1f5f9; }
-        .top-tag {
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: #93c5fd;
-            padding: 3px 10px;
-            border-radius: 999px;
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            white-space: nowrap;
-        }
+        .top-views { font-weight: 700; color: #cbd5e1; font-size: 0.8rem; }
         @media (max-width: 1024px) {
             .dash-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .dash-bottom-grid { grid-template-columns: 1fr; }
@@ -1468,6 +1459,20 @@
                                 <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
                             </div>
                             <div class="spark-bars"><span style="height:6px"></span><span style="height:8px"></span><span style="height:10px"></span><span style="height:12px"></span><span style="height:14px"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-kpi-top">
+                            <div class="dash-kpi-icon">👁️</div>
+                            <div class="dash-kpi-label">Total Views</div>
+                        </div>
+                        <div class="dash-kpi-bottom">
+                            <div>
+                                <div class="dash-kpi-val" id="kpiTotalViews">0</div>
+                                <div class="dash-kpi-delta" id="kpiViewsSub" style="color:#94a3b8;">Live</div>
+                            </div>
+                            <div class="spark-bars"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:26px"></span></div>
                         </div>
                     </article>
 
@@ -1736,68 +1741,12 @@
             ]
         };
 
-        const overviewSeries = {
-            '7D':  { labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], values: [38, 62, 48, 76, 65, 82, 95] },
-            '30D': { labels: ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'], values: [42, 55, 60, 58, 72, 80, 88] },
-            '90D': { labels: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7'], values: [30, 44, 52, 65, 70, 78, 90] },
-            '1Y':  { labels: ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov', 'Dec'], values: [25, 38, 50, 62, 74, 85, 92] }
-        };
-
-        function loadOverviewChart(range = '7D') {
-            const series = overviewSeries[range] || overviewSeries['7D'];
-            const xStart = 40, xEnd = 740, yTop = 20, yBottom = 125;
-            const coords = series.values.map((val, idx) => {
-                const x = xStart + (idx * (xEnd - xStart)) / (series.values.length - 1);
-                const y = yBottom - (val / 100) * (yBottom - yTop);
-                return { x, y, val, label: series.labels[idx] };
-            });
-
-            const lineD = coords.map((pt, i) => (i === 0 ? `M${pt.x},${pt.y}` : `L${pt.x},${pt.y}`)).join(' ');
-            const areaD = `${lineD} L${xEnd},${yBottom} L${xStart},${yBottom} Z`;
-
-            document.getElementById('ovLine').setAttribute('d', lineD);
-            document.getElementById('ovArea').setAttribute('d', areaD);
-            document.getElementById('ovDots').innerHTML = coords.map(pt =>
-                `<circle cx="${pt.x}" cy="${pt.y}" r="4"><title>${pt.label}: ${pt.val} pts</title></circle>`
-            ).join('');
-            document.getElementById('ovXLabels').innerHTML = coords.map(pt =>
-                `<text x="${pt.x}" y="144">${pt.label}</text>`
-            ).join('');
-
-            const yTicks = [100, 75, 50, 25, 0];
-            const yPos = [24, 50, 76, 102, 129];
-            document.getElementById('ovYLabels').innerHTML = yTicks.map((t, i) =>
-                `<text x="10" y="${yPos[i]}">${t}</text>`
-            ).join('');
-        }
-
-        document.getElementById('overviewRanges').addEventListener('click', (e) => {
-            const btn = e.target.closest('.range-pill');
-            if (!btn) return;
-            document.querySelectorAll('#overviewRanges .range-pill').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            loadOverviewChart(btn.dataset.range);
-        });
-
-        const topData = {
-            games: [
-                { icon: '👑', rank: '#1', name: 'วิ่งทะยานไม่สิ้นสุด', tag: 'Endless Runner' },
-                { icon: '🥈', rank: '#2', name: '—', tag: 'Action / RPG' },
-                { icon: '🥉', rank: '#3', name: '—', tag: 'Adventure' }
-            ],
-            activities: [
-                { icon: '👑', rank: '#1', name: 'ยังไม่มีกิจกรรม', tag: 'Workshop' },
-                { icon: '🥈', rank: '#2', name: '—', tag: 'Quiz' },
-                { icon: '🥉', rank: '#3', name: '—', tag: 'Community' }
-            ]
-        };
-
         function renderTopContent(type) {
             const rows = topData[type] || topData.games;
             document.getElementById('topContentList').innerHTML = rows.map(r => `
                 <div class="top-row">
                     <div class="top-left"><span>${r.icon}</span><span class="top-rank">${r.rank}</span><span class="top-name">${r.name}</span></div>
-                    <span class="top-tag">${r.tag}</span>
+                    <span class="top-views">${r.views}</span>
                 </div>
             `).join('');
         }
@@ -1810,7 +1759,28 @@
             renderTopContent(btn.dataset.top);
         });
 
-        function syncRealDashboardStats() {
+        async function hitCounter(key, increment = true) {
+            const localKey = 'tc_stat_' + key;
+            let val = parseInt(localStorage.getItem(localKey) || '0', 10) || 0;
+            try {
+                const url = increment
+                    ? `https://abacus.jasoncameron.dev/hit/toncakkapat/${key}`
+                    : `https://abacus.jasoncameron.dev/get/toncakkapat/${key}`;
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (typeof data.value === 'number') {
+                        localStorage.setItem(localKey, String(data.value));
+                        return data.value;
+                    }
+                }
+            } catch {
+                // Fallback to localStorage count
+            }
+            return val;
+        }
+
+        async function syncRealDashboardStats() {
             const gameCount = document.querySelectorAll('#myGameContent .game-card-item').length;
             const activityCount = document.querySelectorAll('#emptyTabContent .activity-card-item').length;
             const favCount = parseInt(localStorage.getItem('tc_stat_favorites') || '0', 10) || 0;
@@ -1818,11 +1788,43 @@
             document.getElementById('kpiGames').textContent = gameCount;
             document.getElementById('kpiActivities').textContent = activityCount;
             document.getElementById('kpiFavorites').textContent = favCount;
+
+            const isNewViewer = !localStorage.getItem('tc_counted_view');
+            if (isNewViewer) {
+                localStorage.setItem('tc_counted_view', '1');
+            }
+
+            const [totalViews, endlessPlays] = await Promise.all([
+                hitCounter('total_views', isNewViewer),
+                hitCounter('game_endless_views', false)
+            ]);
+
+            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
+            topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
             renderTopContent('games');
         }
 
+        document.querySelectorAll('#myGameContent .game-card-item').forEach(card => {
+            card.addEventListener('click', async () => {
+                const plays = await hitCounter('game_endless_views', true);
+                topData.games[0].views = `${plays.toLocaleString()} views`;
+                renderTopContent('games');
+            });
+        });
+
         syncRealDashboardStats();
         loadOverviewChart('7D');
+
+        setInterval(async () => {
+            const [totalViews, endlessPlays] = await Promise.all([
+                hitCounter('total_views', false),
+                hitCounter('game_endless_views', false)
+            ]);
+            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
+            topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
+            const activeTop = document.querySelector('#topContentTabs .range-pill.active');
+            renderTopContent(activeTop ? activeTop.dataset.top : 'games');
+        }, 60000);
 
         const sosModal = document.getElementById('sosModal');
         const sosCodeInput = document.getElementById('sosCodeInput');
