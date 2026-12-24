@@ -1872,12 +1872,7 @@
             topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
             const activeTop = document.querySelector('#topContentTabs .range-pill.active');
             renderTopContent(activeTop ? activeTop.dataset.top : 'games');
-
-            const activeRange = document.querySelector('#overviewRanges .range-pill.active');
-            if (activeRange && activeRange.dataset.range === '7D') {
-                loadOverviewChart('7D');
-            }
-        }, 10000);
+        }, 60000);
 
         const sosModal = document.getElementById('sosModal');
         const sosCodeInput = document.getElementById('sosCodeInput');
