@@ -1147,7 +1147,7 @@
         /* Dashboard Analytics Styles */
         .dash-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 14px;
         }
         .dash-card {
@@ -1464,20 +1464,6 @@
 
                     <article class="dash-card">
                         <div class="dash-kpi-top">
-                            <div class="dash-kpi-icon">👁️</div>
-                            <div class="dash-kpi-label">Total Views</div>
-                        </div>
-                        <div class="dash-kpi-bottom">
-                            <div>
-                                <div class="dash-kpi-val" id="kpiTotalViews">0</div>
-                                <div class="dash-kpi-delta" id="kpiViewsSub" style="color:#94a3b8;">Live</div>
-                            </div>
-                            <div class="spark-bars"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:26px"></span></div>
-                        </div>
-                    </article>
-
-                    <article class="dash-card">
-                        <div class="dash-kpi-top">
                             <div class="dash-kpi-icon">💙</div>
                             <div class="dash-kpi-label">Favorites</div>
                         </div>
@@ -1789,17 +1775,7 @@
             document.getElementById('kpiActivities').textContent = activityCount;
             document.getElementById('kpiFavorites').textContent = favCount;
 
-            const isNewViewer = !localStorage.getItem('tc_counted_view');
-            if (isNewViewer) {
-                localStorage.setItem('tc_counted_view', '1');
-            }
-
-            const [totalViews, endlessPlays] = await Promise.all([
-                hitCounter('total_views', isNewViewer),
-                hitCounter('game_endless_views', false)
-            ]);
-
-            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
+            const endlessPlays = await hitCounter('game_endless_views', false);
             topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
             renderTopContent('games');
         }
@@ -1816,11 +1792,7 @@
         loadOverviewChart('7D');
 
         setInterval(async () => {
-            const [totalViews, endlessPlays] = await Promise.all([
-                hitCounter('total_views', false),
-                hitCounter('game_endless_views', false)
-            ]);
-            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
+            const endlessPlays = await hitCounter('game_endless_views', false);
             topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
             const activeTop = document.querySelector('#topContentTabs .range-pill.active');
             renderTopContent(activeTop ? activeTop.dataset.top : 'games');
