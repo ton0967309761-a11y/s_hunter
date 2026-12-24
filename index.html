@@ -1441,8 +1441,8 @@
                         </div>
                         <div class="dash-kpi-bottom">
                             <div>
-                                <div class="dash-kpi-val">85.4K</div>
-                                <div class="dash-kpi-delta">↑ +18.5%</div>
+                                <div class="dash-kpi-val" id="kpiTotalViews">0</div>
+                                <div class="dash-kpi-delta" id="kpiViewsSub" style="color:#94a3b8;">Live</div>
                             </div>
                             <div class="spark-bars"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:26px"></span></div>
                         </div>
@@ -1455,8 +1455,8 @@
                         </div>
                         <div class="dash-kpi-bottom">
                             <div>
-                                <div class="dash-kpi-val">1</div>
-                                <div class="dash-kpi-delta">↑ +1</div>
+                                <div class="dash-kpi-val" id="kpiGames">0</div>
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
                             </div>
                             <div class="spark-bars"><span style="height:6px"></span><span style="height:10px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:25px"></span></div>
                         </div>
@@ -1469,8 +1469,8 @@
                         </div>
                         <div class="dash-kpi-bottom">
                             <div>
-                                <div class="dash-kpi-val">0</div>
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">—</div>
+                                <div class="dash-kpi-val" id="kpiActivities">0</div>
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
                             </div>
                             <div class="spark-bars"><span style="height:6px"></span><span style="height:8px"></span><span style="height:10px"></span><span style="height:12px"></span><span style="height:14px"></span></div>
                         </div>
@@ -1483,8 +1483,8 @@
                         </div>
                         <div class="dash-kpi-bottom">
                             <div>
-                                <div class="dash-kpi-val">6,280</div>
-                                <div class="dash-kpi-delta">↑ +22.3%</div>
+                                <div class="dash-kpi-val" id="kpiPlayers">0</div>
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">Live</div>
                             </div>
                             <div class="spark-bars"><span style="height:9px"></span><span style="height:13px"></span><span style="height:18px"></span><span style="height:22px"></span><span style="height:27px"></span></div>
                         </div>
@@ -1497,8 +1497,8 @@
                         </div>
                         <div class="dash-kpi-bottom">
                             <div>
-                                <div class="dash-kpi-val">1,450</div>
-                                <div class="dash-kpi-delta">↑ +12.7%</div>
+                                <div class="dash-kpi-val" id="kpiFavorites">0</div>
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
                             </div>
                             <div class="spark-bars"><span style="height:7px"></span><span style="height:11px"></span><span style="height:15px"></span><span style="height:20px"></span><span style="height:26px"></span></div>
                         </div>
@@ -1557,12 +1557,12 @@
                         </div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
                             <div>
-                                <div class="dash-big-num">1</div>
+                                <div class="dash-big-num" id="cardTotalGames">0</div>
                                 <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Total Games</div>
                             </div>
                             <div style="text-align:right;">
-                                <div class="dash-kpi-delta">↑ +1</div>
-                                <div style="font-size:0.74rem;color:#94a3b8;">vs last month</div>
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
+                                <div style="font-size:0.74rem;color:#94a3b8;">in My Game</div>
                             </div>
                         </div>
                         <div class="dash-mini-bars">
@@ -1578,12 +1578,12 @@
                         </div>
                         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
                             <div>
-                                <div class="dash-big-num purple">0</div>
+                                <div class="dash-big-num purple" id="cardTotalActivities">0</div>
                                 <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Total Activities</div>
                             </div>
                             <div style="text-align:right;">
-                                <div class="dash-kpi-delta" style="color:#94a3b8;">—</div>
-                                <div style="font-size:0.74rem;color:#94a3b8;">vs last month</div>
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">Actual</div>
+                                <div style="font-size:0.74rem;color:#94a3b8;">in Activity</div>
                             </div>
                         </div>
                         <div class="dash-mini-bars purple">
@@ -1624,7 +1624,7 @@
             <!-- My Game Content -->
             <div id="myGameContent" style="display:none;min-height:420px;padding-top:6px;">
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,260px));gap:18px;">
-                    <a href="https://ton0967309761-a11y.github.io/Game_Easy/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;border-radius:24px;background:linear-gradient(160deg,rgba(194,207,217,0.92),rgba(175,190,203,0.92));box-shadow:0 14px 28px rgba(24,38,52,0.28),inset 0 3px 6px rgba(255,255,255,0.55);transition:transform 0.18s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <a class="game-card-item" data-game-id="endless-runner" href="https://ton0967309761-a11y.github.io/Game_Easy/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;border-radius:24px;background:linear-gradient(160deg,rgba(194,207,217,0.92),rgba(175,190,203,0.92));box-shadow:0 14px 28px rgba(24,38,52,0.28),inset 0 3px 6px rgba(255,255,255,0.55);transition:transform 0.18s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
                         <img src="assets/game-endless.jpg" alt="วิ่งทะยานไม่สิ้นสุด" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;box-shadow:0 8px 18px rgba(16,26,38,0.28);display:block;">
                         <span style="font-family:'Fredoka','Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:#1d2b3a;text-align:center;">วิ่งทะยานไม่สิ้นสุด</span>
                     </a>
@@ -1717,7 +1717,7 @@
 
         const topData = {
             games: [
-                { icon: '👑', rank: '#1', name: 'วิ่งทะยานไม่สิ้นสุด', views: '12.5K views' },
+                { icon: '👑', rank: '#1', name: 'วิ่งทะยานไม่สิ้นสุด', views: '0 views' },
                 { icon: '🥈', rank: '#2', name: '—', views: '0 views' },
                 { icon: '🥉', rank: '#3', name: '—', views: '0 views' }
             ],
@@ -1728,19 +1728,85 @@
             ]
         };
 
-        document.getElementById('topContentTabs').addEventListener('click', (e) => {
-            const btn = e.target.closest('.range-pill');
-            if (!btn) return;
-            document.querySelectorAll('#topContentTabs .range-pill').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            const rows = topData[btn.dataset.top] || topData.games;
+        function renderTopContent(type) {
+            const rows = topData[type] || topData.games;
             document.getElementById('topContentList').innerHTML = rows.map(r => `
                 <div class="top-row">
                     <div class="top-left"><span>${r.icon}</span><span class="top-rank">${r.rank}</span><span class="top-name">${r.name}</span></div>
                     <span class="top-views">${r.views}</span>
                 </div>
             `).join('');
+        }
+
+        document.getElementById('topContentTabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.range-pill');
+            if (!btn) return;
+            document.querySelectorAll('#topContentTabs .range-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTopContent(btn.dataset.top);
         });
+
+        async function hitCounter(key, increment = true) {
+            const localKey = 'tc_stat_' + key;
+            let val = parseInt(localStorage.getItem(localKey) || '0', 10) || 0;
+            if (increment) {
+                val += 1;
+                localStorage.setItem(localKey, String(val));
+            }
+            try {
+                const url = increment
+                    ? `https://api.counterapi.dev/v1/toncakkapat/${key}/up`
+                    : `https://api.counterapi.dev/v1/toncakkapat/${key}`;
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (typeof data.count === 'number') {
+                        localStorage.setItem(localKey, String(data.count));
+                        return data.count;
+                    }
+                }
+            } catch {
+                // Fallback to localStorage count
+            }
+            return val;
+        }
+
+        async function syncRealDashboardStats() {
+            const gameCount = document.querySelectorAll('#myGameContent .game-card-item').length;
+            const activityCount = document.querySelectorAll('#emptyTabContent .activity-card-item').length;
+            const favCount = parseInt(localStorage.getItem('tc_stat_favorites') || '0', 10) || 0;
+
+            document.getElementById('kpiGames').textContent = gameCount;
+            document.getElementById('cardTotalGames').textContent = gameCount;
+            document.getElementById('kpiActivities').textContent = activityCount;
+            document.getElementById('cardTotalActivities').textContent = activityCount;
+            document.getElementById('kpiFavorites').textContent = favCount;
+
+            const [totalViews, players, endlessPlays] = await Promise.all([
+                hitCounter('total_views', true),
+                hitCounter('players_total', false),
+                hitCounter('game_endless_views', false)
+            ]);
+
+            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
+            document.getElementById('kpiPlayers').textContent = players.toLocaleString();
+            topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
+            renderTopContent('games');
+        }
+
+        document.querySelectorAll('#myGameContent .game-card-item').forEach(card => {
+            card.addEventListener('click', async () => {
+                const [players, plays] = await Promise.all([
+                    hitCounter('players_total', true),
+                    hitCounter('game_endless_views', true)
+                ]);
+                document.getElementById('kpiPlayers').textContent = players.toLocaleString();
+                topData.games[0].views = `${plays.toLocaleString()} views`;
+                renderTopContent('games');
+            });
+        });
+
+        syncRealDashboardStats();
 
         const sosModal = document.getElementById('sosModal');
         const sosCodeInput = document.getElementById('sosCodeInput');
