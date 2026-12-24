@@ -1688,17 +1688,19 @@
         }
 
         async function trackOverviewOnce() {
-            if (sessionStorage.getItem('tc_tracked_overview')) return;
-            sessionStorage.setItem('tc_tracked_overview', '1');
+            if (localStorage.getItem('tc_device_registered')) return;
             const deviceId = getOrCreateDeviceId();
             const today = getDateKey();
             try {
-                await fetch(`${FIREBASE_DB_URL}/overview_devices/${today}/${encodeURIComponent(deviceId)}.json`, {
+                const res = await fetch(`${FIREBASE_DB_URL}/unique_devices/${encodeURIComponent(deviceId)}.json`, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     keepalive: true,
-                    body: JSON.stringify(true)
+                    body: JSON.stringify({ firstSeen: today })
                 });
+                if (res.ok) {
+                    localStorage.setItem('tc_device_registered', '1');
+                }
             } catch {
                 // Fallback gracefully if RTDB rules block write
             }
@@ -1712,31 +1714,30 @@
             let breakdown = { activeDevices: 0, gamesDelta: 1, activitiesDelta: 0, favoritesDelta: 0 };
 
             try {
-                const res = await fetch(`${FIREBASE_DB_URL}/overview_devices.json`, {
+                const res = await fetch(`${FIREBASE_DB_URL}/unique_devices.json`, {
                     cache: 'no-store',
                     signal: overviewAbortCtrl.signal
                 });
                 if (res.ok) {
                     const dbData = (await res.json()) || {};
+                    const allDevices = Object.values(dbData);
                     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
                     const daysCount = range === '7D' ? 7 : range === '30D' ? 30 : range === '90D' ? 90 : 365;
                     const step = Math.max(1, Math.floor(daysCount / 7));
                     const today = new Date();
                     const labels = [];
                     const values = [];
-                    let totalDevices = 0;
 
                     for (let i = 6; i >= 0; i--) {
                         const d = new Date(today);
                         d.setDate(today.getDate() - i * step);
                         const k = getDateKey(d);
-                        const count = dbData[k] ? Object.keys(dbData[k]).length : 0;
-                        totalDevices += count;
+                        const cumulative = allDevices.filter(dev => dev && dev.firstSeen && dev.firstSeen <= k).length;
                         labels.push(range === '7D' ? dayNames[d.getDay()] : `${d.getDate()}/${d.getMonth() + 1}`);
-                        values.push(Math.min(100, count));
+                        values.push(Math.min(100, cumulative));
                     }
                     s = { labels, values };
-                    breakdown.activeDevices = totalDevices;
+                    breakdown.activeDevices = allDevices.length;
                 }
             } catch (err) {
                 if (err && err.name === 'AbortError') return;
