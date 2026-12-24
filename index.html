@@ -1796,20 +1796,16 @@
         async function hitCounter(key, increment = true) {
             const localKey = 'tc_stat_' + key;
             let val = parseInt(localStorage.getItem(localKey) || '0', 10) || 0;
-            if (increment) {
-                val += 1;
-                localStorage.setItem(localKey, String(val));
-            }
             try {
                 const url = increment
-                    ? `https://api.counterapi.dev/v1/toncakkapat/${key}/up`
-                    : `https://api.counterapi.dev/v1/toncakkapat/${key}`;
+                    ? `https://abacus.jasoncameron.dev/hit/toncakkapat/${key}`
+                    : `https://abacus.jasoncameron.dev/get/toncakkapat/${key}`;
                 const res = await fetch(url, { cache: 'no-store' });
                 if (res.ok) {
                     const data = await res.json();
-                    if (typeof data.count === 'number') {
-                        localStorage.setItem(localKey, String(data.count));
-                        return data.count;
+                    if (typeof data.value === 'number') {
+                        localStorage.setItem(localKey, String(data.value));
+                        return data.value;
                     }
                 }
             } catch {
