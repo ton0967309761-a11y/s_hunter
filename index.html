@@ -1720,7 +1720,11 @@
                 points.push({ key, label, isToday });
             }
 
-            const counts = await Promise.all(points.map(p => hitCounter(p.key, p.isToday && range === '7D')));
+            const isNewTodayView = !localStorage.getItem('tc_counted_day_' + points[6].key);
+            if (isNewTodayView && range === '7D') {
+                localStorage.setItem('tc_counted_day_' + points[6].key, '1');
+            }
+            const counts = await Promise.all(points.map(p => hitCounter(p.key, p.isToday && range === '7D' && isNewTodayView)));
             const maxRaw = Math.max(...counts, 1);
             const maxVal = Math.max(9, Math.ceil(maxRaw / 3) * 3);
 
@@ -1825,8 +1829,13 @@
             document.getElementById('cardTotalActivities').textContent = activityCount;
             document.getElementById('kpiFavorites').textContent = favCount;
 
+            const isNewViewer = !localStorage.getItem('tc_counted_view');
+            if (isNewViewer) {
+                localStorage.setItem('tc_counted_view', '1');
+            }
+
             const [totalViews, players, endlessPlays] = await Promise.all([
-                hitCounter('total_views', true),
+                hitCounter('total_views', isNewViewer),
                 hitCounter('players_total', false),
                 hitCounter('game_endless_views', false)
             ]);
@@ -1839,8 +1848,12 @@
 
         document.querySelectorAll('#myGameContent .game-card-item').forEach(card => {
             card.addEventListener('click', async () => {
+                const isNewPlayer = !localStorage.getItem('tc_counted_player');
+                if (isNewPlayer) {
+                    localStorage.setItem('tc_counted_player', '1');
+                }
                 const [players, plays] = await Promise.all([
-                    hitCounter('players_total', true),
+                    hitCounter('players_total', isNewPlayer),
                     hitCounter('game_endless_views', true)
                 ]);
                 document.getElementById('kpiPlayers').textContent = players.toLocaleString();
