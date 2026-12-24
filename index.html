@@ -1144,6 +1144,171 @@
             letter-spacing: 0.12em;
             font-weight: 500;
         }
+        /* Dashboard Analytics Styles */
+        .dash-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .dash-card {
+            background: linear-gradient(155deg, rgba(20, 30, 48, 0.88), rgba(11, 17, 29, 0.92));
+            border: 1px solid rgba(125, 211, 252, 0.14);
+            border-radius: 18px;
+            padding: 16px;
+            color: #f1f5f9;
+            box-shadow: 0 10px 24px rgba(2, 6, 16, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        .dash-kpi-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .dash-kpi-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+        .dash-kpi-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+        .dash-kpi-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .dash-kpi-val {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1.1;
+        }
+        .dash-kpi-delta {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #34d399;
+            margin-top: 4px;
+        }
+        .spark-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 28px;
+        }
+        .spark-bars span {
+            width: 4px;
+            border-radius: 3px;
+            background: rgba(148, 163, 184, 0.35);
+        }
+        .dash-overview-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .dash-title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+        .range-pills {
+            display: flex;
+            gap: 6px;
+        }
+        .range-pill {
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            background: rgba(15, 23, 42, 0.6);
+            color: #94a3b8;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .range-pill.active {
+            background: rgba(56, 189, 248, 0.18);
+            border-color: #38bdf8;
+            color: #e0f2fe;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+        }
+        .dash-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.35fr;
+            gap: 14px;
+        }
+        .dash-view-all {
+            background: none;
+            border: none;
+            color: #38bdf8;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .dash-big-num {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #38bdf8;
+            line-height: 1.1;
+        }
+        .dash-big-num.purple { color: #a78bfa; }
+        .dash-mini-bars {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 6px;
+            align-items: end;
+            height: 44px;
+            margin-top: 14px;
+        }
+        .dash-mini-bars span {
+            border-radius: 4px 4px 2px 2px;
+            background: linear-gradient(180deg, #38bdf8, #1e3a8a);
+            opacity: 0.85;
+        }
+        .dash-mini-bars.purple span {
+            background: linear-gradient(180deg, #a78bfa, #4c1d95);
+        }
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 10px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 0.84rem;
+        }
+        .top-row + .top-row { margin-top: 8px; }
+        .top-left { display: flex; align-items: center; gap: 10px; }
+        .top-rank { font-weight: 800; color: #94a3b8; width: 22px; }
+        .top-name { font-weight: 700; color: #f1f5f9; }
+        .top-views { font-weight: 700; color: #cbd5e1; font-size: 0.8rem; }
+        @media (max-width: 1024px) {
+            .dash-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .dash-bottom-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .dash-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
     </style>
 </head>
 <body>
@@ -1265,8 +1430,196 @@
                 </div>
             </section>
 
-            <!-- Dashboard Content (empty) -->
-            <div id="dashboardContent" style="min-height:420px;"></div>
+            <!-- Dashboard Content -->
+            <div id="dashboardContent" style="display:flex;flex-direction:column;gap:16px;">
+                <!-- 5 KPI Cards -->
+                <section class="dash-kpi-grid">
+                    <article class="dash-card">
+                        <div class="dash-kpi-top">
+                            <div class="dash-kpi-icon">👁️</div>
+                            <div class="dash-kpi-label">Total Views</div>
+                        </div>
+                        <div class="dash-kpi-bottom">
+                            <div>
+                                <div class="dash-kpi-val">85.4K</div>
+                                <div class="dash-kpi-delta">↑ +18.5%</div>
+                            </div>
+                            <div class="spark-bars"><span style="height:8px"></span><span style="height:12px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:26px"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-kpi-top">
+                            <div class="dash-kpi-icon">🎮</div>
+                            <div class="dash-kpi-label">Games</div>
+                        </div>
+                        <div class="dash-kpi-bottom">
+                            <div>
+                                <div class="dash-kpi-val">1</div>
+                                <div class="dash-kpi-delta">↑ +1</div>
+                            </div>
+                            <div class="spark-bars"><span style="height:6px"></span><span style="height:10px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:25px"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-kpi-top">
+                            <div class="dash-kpi-icon">💡</div>
+                            <div class="dash-kpi-label">Activities</div>
+                        </div>
+                        <div class="dash-kpi-bottom">
+                            <div>
+                                <div class="dash-kpi-val">0</div>
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">—</div>
+                            </div>
+                            <div class="spark-bars"><span style="height:6px"></span><span style="height:8px"></span><span style="height:10px"></span><span style="height:12px"></span><span style="height:14px"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-kpi-top">
+                            <div class="dash-kpi-icon">👥</div>
+                            <div class="dash-kpi-label">Players</div>
+                        </div>
+                        <div class="dash-kpi-bottom">
+                            <div>
+                                <div class="dash-kpi-val">6,280</div>
+                                <div class="dash-kpi-delta">↑ +22.3%</div>
+                            </div>
+                            <div class="spark-bars"><span style="height:9px"></span><span style="height:13px"></span><span style="height:18px"></span><span style="height:22px"></span><span style="height:27px"></span></div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-kpi-top">
+                            <div class="dash-kpi-icon">💙</div>
+                            <div class="dash-kpi-label">Favorites</div>
+                        </div>
+                        <div class="dash-kpi-bottom">
+                            <div>
+                                <div class="dash-kpi-val">1,450</div>
+                                <div class="dash-kpi-delta">↑ +12.7%</div>
+                            </div>
+                            <div class="spark-bars"><span style="height:7px"></span><span style="height:11px"></span><span style="height:15px"></span><span style="height:20px"></span><span style="height:26px"></span></div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Overview Line Chart -->
+                <section class="dash-card">
+                    <div class="dash-overview-head">
+                        <div class="dash-title-row">📊 <span>Overview</span></div>
+                        <div class="range-pills" id="overviewRanges">
+                            <button class="range-pill active" type="button" data-range="7D">7D</button>
+                            <button class="range-pill" type="button" data-range="30D">30D</button>
+                            <button class="range-pill" type="button" data-range="90D">90D</button>
+                            <button class="range-pill" type="button" data-range="1Y">1Y</button>
+                        </div>
+                    </div>
+                    <svg id="overviewSvg" viewBox="0 0 760 150" style="width:100%;height:150px;display:block;">
+                        <defs>
+                            <linearGradient id="ovGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <g stroke="rgba(148,163,184,0.14)" stroke-width="1">
+                            <line x1="40" y1="20" x2="740" y2="20"/>
+                            <line x1="40" y1="55" x2="740" y2="55"/>
+                            <line x1="40" y1="90" x2="740" y2="90"/>
+                            <line x1="40" y1="125" x2="740" y2="125"/>
+                        </g>
+                        <g fill="#94a3b8" font-size="11" font-weight="600">
+                            <text x="6" y="24">1.5K</text>
+                            <text x="16" y="59">1K</text>
+                            <text x="10" y="94">500</text>
+                            <text x="24" y="129">0</text>
+                        </g>
+                        <path id="ovArea" d="M40,95 C120,85 160,65 250,76 C330,86 380,48 480,58 C570,68 640,36 740,22 L740,125 L40,125 Z" fill="url(#ovGrad)"/>
+                        <path id="ovLine" d="M40,95 C120,85 160,65 250,76 C330,86 380,48 480,58 C570,68 640,36 740,22" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                        <g fill="#e0f2fe" stroke="#38bdf8" stroke-width="2">
+                            <circle cx="40" cy="95" r="4"/><circle cx="156" cy="70" r="4"/><circle cx="272" cy="78" r="4"/>
+                            <circle cx="388" cy="54" r="4"/><circle cx="504" cy="60" r="4"/><circle cx="620" cy="40" r="4"/><circle cx="740" cy="22" r="4"/>
+                        </g>
+                        <g fill="#94a3b8" font-size="11" font-weight="600" text-anchor="middle">
+                            <text x="40" y="144">Mon</text><text x="156" y="144">Tue</text><text x="272" y="144">Wed</text>
+                            <text x="388" y="144">Thu</text><text x="504" y="144">Fri</text><text x="620" y="144">Sat</text><text x="740" y="144">Sun</text>
+                        </g>
+                    </svg>
+                </section>
+
+                <!-- Bottom 3 Cards: Games, Activities, Top Content -->
+                <section class="dash-bottom-grid">
+                    <article class="dash-card">
+                        <div class="dash-overview-head">
+                            <div class="dash-title-row">🎮 <span>Games</span></div>
+                            <button class="dash-view-all" type="button" onclick="switchTab('My Game')">View All →</button>
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                            <div>
+                                <div class="dash-big-num">1</div>
+                                <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Total Games</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="dash-kpi-delta">↑ +1</div>
+                                <div style="font-size:0.74rem;color:#94a3b8;">vs last month</div>
+                            </div>
+                        </div>
+                        <div class="dash-mini-bars">
+                            <span style="height:25%"></span><span style="height:35%"></span><span style="height:45%"></span><span style="height:55%"></span>
+                            <span style="height:68%"></span><span style="height:75%"></span><span style="height:85%"></span><span style="height:95%"></span>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-overview-head">
+                            <div class="dash-title-row">🏆 <span>Activities</span></div>
+                            <button class="dash-view-all" type="button" onclick="switchTab('Activity')">View All →</button>
+                        </div>
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                            <div>
+                                <div class="dash-big-num purple">0</div>
+                                <div style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">Total Activities</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div class="dash-kpi-delta" style="color:#94a3b8;">—</div>
+                                <div style="font-size:0.74rem;color:#94a3b8;">vs last month</div>
+                            </div>
+                        </div>
+                        <div class="dash-mini-bars purple">
+                            <span style="height:20%"></span><span style="height:30%"></span><span style="height:42%"></span><span style="height:52%"></span>
+                            <span style="height:60%"></span><span style="height:72%"></span><span style="height:82%"></span><span style="height:92%"></span>
+                        </div>
+                    </article>
+
+                    <article class="dash-card">
+                        <div class="dash-overview-head">
+                            <div class="dash-title-row">⭐ <span>Top Content</span></div>
+                            <div class="range-pills" id="topContentTabs">
+                                <button class="range-pill active" type="button" data-top="games">Games</button>
+                                <button class="range-pill" type="button" data-top="activities">Activities</button>
+                            </div>
+                        </div>
+                        <div id="topContentList">
+                            <div class="top-row">
+                                <div class="top-left"><span>👑</span><span class="top-rank">#1</span><span class="top-name">วิ่งทะยานไม่สิ้นสุด</span></div>
+                                <span class="top-views">12.5K views</span>
+                            </div>
+                            <div class="top-row">
+                                <div class="top-left"><span>🥈</span><span class="top-rank">#2</span><span class="top-name">—</span></div>
+                                <span class="top-views">0 views</span>
+                            </div>
+                            <div class="top-row">
+                                <div class="top-left"><span>🥉</span><span class="top-rank">#3</span><span class="top-name">—</span></div>
+                                <span class="top-views">0 views</span>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </div>
+
+            <!-- Empty Placeholder for Other Tabs -->
+            <div id="emptyTabContent" style="display:none;min-height:420px;"></div>
 
             <!-- My Game Content -->
             <div id="myGameContent" style="display:none;min-height:420px;padding-top:6px;">
@@ -1325,23 +1678,68 @@
             if (e.key === 'Escape') closeSidebar();
         });
 
-        document.getElementById('navMenu').addEventListener('click', (e) => {
-            const btn = e.target.closest('.nav-item');
-            if (!btn) return;
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            btn.classList.add('active');
-            const tab = btn.dataset.tab || 'Dashboard';
+        function switchTab(tab) {
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.toggle('active', el.dataset.tab === tab);
+            });
             document.getElementById('pageTitle').textContent = tab;
             const dash = document.getElementById('dashboardContent');
             const game = document.getElementById('myGameContent');
-            if (tab === 'My Game') {
-                dash.style.display = 'none';
-                game.style.display = 'block';
-            } else {
+            const empty = document.getElementById('emptyTabContent');
+            if (tab === 'Dashboard') {
                 dash.style.display = 'flex';
                 game.style.display = 'none';
+                empty.style.display = 'none';
+            } else if (tab === 'My Game') {
+                dash.style.display = 'none';
+                game.style.display = 'block';
+                empty.style.display = 'none';
+            } else {
+                dash.style.display = 'none';
+                game.style.display = 'none';
+                empty.style.display = 'block';
             }
             closeSidebar();
+        }
+
+        document.getElementById('navMenu').addEventListener('click', (e) => {
+            const btn = e.target.closest('.nav-item');
+            if (!btn) return;
+            switchTab(btn.dataset.tab || 'Dashboard');
+        });
+
+        document.getElementById('overviewRanges').addEventListener('click', (e) => {
+            const btn = e.target.closest('.range-pill');
+            if (!btn) return;
+            document.querySelectorAll('#overviewRanges .range-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+
+        const topData = {
+            games: [
+                { icon: '👑', rank: '#1', name: 'วิ่งทะยานไม่สิ้นสุด', views: '12.5K views' },
+                { icon: '🥈', rank: '#2', name: '—', views: '0 views' },
+                { icon: '🥉', rank: '#3', name: '—', views: '0 views' }
+            ],
+            activities: [
+                { icon: '👑', rank: '#1', name: 'ยังไม่มีกิจกรรม', views: '0 views' },
+                { icon: '🥈', rank: '#2', name: '—', views: '0 views' },
+                { icon: '🥉', rank: '#3', name: '—', views: '0 views' }
+            ]
+        };
+
+        document.getElementById('topContentTabs').addEventListener('click', (e) => {
+            const btn = e.target.closest('.range-pill');
+            if (!btn) return;
+            document.querySelectorAll('#topContentTabs .range-pill').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const rows = topData[btn.dataset.top] || topData.games;
+            document.getElementById('topContentList').innerHTML = rows.map(r => `
+                <div class="top-row">
+                    <div class="top-left"><span>${r.icon}</span><span class="top-rank">${r.rank}</span><span class="top-name">${r.name}</span></div>
+                    <span class="top-views">${r.views}</span>
+                </div>
+            `).join('');
         });
 
         const sosModal = document.getElementById('sosModal');
