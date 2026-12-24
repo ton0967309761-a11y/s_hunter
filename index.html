@@ -1668,16 +1668,90 @@
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } } }
             });
         }
-        function renderOverviewChart(range = '7D') {
+        let overviewAbortCtrl = null;
+
+        function getOrCreateDeviceId() {
+            let id = localStorage.getItem('tc_device_id');
+            if (!id) {
+                id = (crypto && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem('tc_device_id', id);
+            }
+            return id;
+        }
+
+        async function trackOverviewOnce(actionType = 'page_visit') {
+            if (sessionStorage.getItem('tc_tracked_overview')) return;
+            sessionStorage.setItem('tc_tracked_overview', '1');
+            const deviceId = getOrCreateDeviceId();
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            try {
+                await fetch('/api/overview/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    keepalive: true,
+                    body: JSON.stringify({
+                        deviceId,
+                        rangeKey: '7D',
+                        bucketLabel: dayNames[new Date().getDay()],
+                        actionType
+                    })
+                });
+            } catch {
+                // Backend worker not bound yet; fallback mock data will be used
+            }
+        }
+
+        async function renderOverviewChart(range = '7D') {
+            if (overviewAbortCtrl) overviewAbortCtrl.abort();
+            overviewAbortCtrl = new AbortController();
+
+            let s = DASH_DATA.overview[range] || DASH_DATA.overview['7D'];
+            let breakdown = { activeDevices: 1, gamesDelta: 1, activitiesDelta: 0, favoritesDelta: 0 };
+
+            try {
+                const res = await fetch(`/api/overview?range=${encodeURIComponent(range)}`, {
+                    credentials: 'include',
+                    signal: overviewAbortCtrl.signal
+                });
+                if (res.ok) {
+                    const apiData = await res.json();
+                    if (Array.isArray(apiData.labels) && Array.isArray(apiData.score)) {
+                        s = { labels: apiData.labels, values: apiData.score };
+                        if (apiData.breakdown) breakdown = apiData.breakdown;
+                    }
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+
             if (chartInstances.overview) chartInstances.overview.destroy();
-            const s = DASH_DATA.overview[range] || DASH_DATA.overview['7D'];
             const ctx = document.getElementById('overviewChart').getContext('2d');
             const grad = ctx.createLinearGradient(0, 0, 0, 185);
             grad.addColorStop(0, 'rgba(56, 189, 248, 0.35)'); grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
             chartInstances.overview = new Chart(ctx, {
                 type: 'line',
                 data: { labels: s.labels, datasets: [{ label: 'Engagement', data: s.values, borderColor: '#38bdf8', borderWidth: 3, backgroundColor: grad, fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: '#e0f2fe', pointBorderColor: '#38bdf8' }] },
-                options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', borderColor: 'rgba(56,189,248,0.4)', borderWidth: 1, callbacks: { label: c => `Score: ${c.parsed.y} / 100` } } }, scales: { x: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8', font: { size: 11 } } }, y: { min: 0, max: 100, ticks: { stepSize: 25, color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(148,163,184,0.12)' } } } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(15,23,42,0.95)',
+                            borderColor: 'rgba(56,189,248,0.4)',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: c => `Engagement: ${c.parsed.y} / 100`,
+                                afterLabel: () => `Active Devices: ${breakdown.activeDevices} | Games: +${breakdown.gamesDelta}`
+                            }
+                        }
+                    },
+                    scales: { x: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#94a3b8', font: { size: 11 } } }, y: { min: 0, max: 100, ticks: { stepSize: 25, color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(148,163,184,0.12)' } } }
+                }
             });
         }
         function renderTopContent(type = 'games') {
@@ -1706,6 +1780,7 @@
         renderSpark('sparkGames', [0,0,0,0,0,0,realGames], 'rgba(56,189,248,0.55)');
         renderSpark('sparkActivities', [0,0,0,0,0,0,realActs], 'rgba(167,139,250,0.55)');
         renderSpark('sparkFavorites', [0,0,0,0,0,0,realFavs], 'rgba(96,165,250,0.55)');
+        trackOverviewOnce('page_visit');
         renderOverviewChart('7D'); renderTopContent('games');
         renderTrendBar('gamesTrendChart', 'gamesTrend', DASH_DATA.trends.games, '#38bdf8', '#1e3a8a');
         renderTrendBar('activitiesTrendChart', 'activitiesTrend', DASH_DATA.trends.activities, '#a78bfa', '#4c1d95');

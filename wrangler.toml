@@ -1,0 +1,9 @@
+name = "toncakkapat-overview-api"
+main = "workers/overview-worker.js"
+compatibility_date = "2026-12-01"
+
+# Bind a Cloudflare KV namespace named OVERVIEW_KV before deploying:
+# npx wrangler kv namespace create OVERVIEW_KV
+# [[kv_namespaces]]
+# binding = "OVERVIEW_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
