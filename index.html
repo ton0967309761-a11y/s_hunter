@@ -1852,6 +1852,24 @@
         syncRealDashboardStats();
         loadOverviewChart('7D');
 
+        setInterval(async () => {
+            const [totalViews, players, endlessPlays] = await Promise.all([
+                hitCounter('total_views', false),
+                hitCounter('players_total', false),
+                hitCounter('game_endless_views', false)
+            ]);
+            document.getElementById('kpiTotalViews').textContent = totalViews.toLocaleString();
+            document.getElementById('kpiPlayers').textContent = players.toLocaleString();
+            topData.games[0].views = `${endlessPlays.toLocaleString()} views`;
+            const activeTop = document.querySelector('#topContentTabs .range-pill.active');
+            renderTopContent(activeTop ? activeTop.dataset.top : 'games');
+
+            const activeRange = document.querySelector('#overviewRanges .range-pill.active');
+            if (activeRange && activeRange.dataset.range === '7D') {
+                loadOverviewChart('7D');
+            }
+        }, 10000);
+
         const sosModal = document.getElementById('sosModal');
         const sosCodeInput = document.getElementById('sosCodeInput');
         const sosError = document.getElementById('sosError');
