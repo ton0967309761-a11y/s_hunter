@@ -1658,7 +1658,9 @@
         };
         const chartInstances = { overview: null, gamesTrend: null, activitiesTrend: null };
         function renderSpark(id, data, color) {
-            new Chart(document.getElementById(id).getContext('2d'), {
+            const el = document.getElementById(id);
+            if (!el) return;
+            new Chart(el.getContext('2d'), {
                 type: 'bar',
                 data: { labels: data.map((_, i) => i + 1), datasets: [{ data, backgroundColor: color, borderRadius: 3, barPercentage: 0.7 }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } } }
@@ -1791,10 +1793,8 @@
         renderSpark('sparkGames', [0,0,0,0,0,0,realGames], 'rgba(56,189,248,0.55)');
         renderSpark('sparkActivities', [0,0,0,0,0,0,realActs], 'rgba(167,139,250,0.55)');
         renderSpark('sparkFavorites', [0,0,0,0,0,0,realFavs], 'rgba(96,165,250,0.55)');
-        trackOverviewOnce('page_visit');
+        trackOverviewOnce();
         renderOverviewChart('7D'); renderTopContent('games');
-        renderTrendBar('gamesTrendChart', 'gamesTrend', DASH_DATA.trends.games, '#38bdf8', '#1e3a8a');
-        renderTrendBar('activitiesTrendChart', 'activitiesTrend', DASH_DATA.trends.activities, '#a78bfa', '#4c1d95');
         const sosModal = document.getElementById('sosModal');
         const sosCodeInput = document.getElementById('sosCodeInput');
         const sosError = document.getElementById('sosError');
