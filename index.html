@@ -1495,6 +1495,16 @@
                     </article>
                 </section>
             </div>
+                        <!-- Social Media Content -->
+            <div id="socialMediaContent" style="display:none;min-height:420px;padding-top:6px;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,190px));gap:18px;">
+                    <a href="https://www.instagram.com/ton_cakkapat/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px;border-radius:24px;background:linear-gradient(160deg,rgba(194,207,217,0.92),rgba(175,190,203,0.92));box-shadow:0 14px 28px rgba(24,38,52,0.28),inset 0 3px 6px rgba(255,255,255,0.55);transition:transform 0.18s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <img src="assets/ig-icon.jpg" alt="instagram" style="width:92px;height:92px;object-fit:cover;border-radius:22px;box-shadow:0 8px 18px rgba(16,26,38,0.28);display:block;">
+                        <span style="font-family:'Fredoka','Nunito',sans-serif;font-size:1.05rem;font-weight:700;color:#1d2b3a;text-align:center;">instagram</span>
+                    </a>
+                </div>
+            </div>
+
             <!-- Empty Placeholder for Other Tabs -->
             <div id="emptyTabContent" style="display:none;min-height:420px;"></div>
 
@@ -1560,22 +1570,14 @@
                 el.classList.toggle('active', el.dataset.tab === tab);
             });
             document.getElementById('pageTitle').textContent = tab;
-            const dash = document.getElementById('dashboardContent');
+                        const dash = document.getElementById('dashboardContent');
             const game = document.getElementById('myGameContent');
+            const social = document.getElementById('socialMediaContent');
             const empty = document.getElementById('emptyTabContent');
-            if (tab === 'Dashboard') {
-                dash.style.display = 'flex';
-                game.style.display = 'none';
-                empty.style.display = 'none';
-            } else if (tab === 'My Game') {
-                dash.style.display = 'none';
-                game.style.display = 'block';
-                empty.style.display = 'none';
-            } else {
-                dash.style.display = 'none';
-                game.style.display = 'none';
-                empty.style.display = 'block';
-            }
+            dash.style.display = tab === 'Dashboard' ? 'flex' : 'none';
+            game.style.display = tab === 'My Game' ? 'block' : 'none';
+            social.style.display = tab === 'Social Media' ? 'block' : 'none';
+            empty.style.display = (tab !== 'Dashboard' && tab !== 'My Game' && tab !== 'Social Media') ? 'block' : 'none';
             closeSidebar();
         }
 
@@ -2067,4 +2069,5 @@
     </script>
 </body>
 </html>
+
 
